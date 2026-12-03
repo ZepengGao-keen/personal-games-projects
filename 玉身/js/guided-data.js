@@ -1,0 +1,20 @@
+(() => {
+  YuShen.inspections=[
+    {id:'magnifier',name:'放大镜',prompt:'把放大镜拖到石头上，慢慢扫一遍。找三样：绿点、带状纹、边上的裂。外皮上的线索能告诉我们里面可能有什么。',targets:[
+      {id:'specks',x:27,y:48,label:'绿色斑点（松花）'},
+      {id:'band',x:49,y:50,label:'带状纹路（蟒带）'},
+      {id:'crack',x:67,y:72,label:'边上一道细裂'}],
+      lines:['绿点（松花）和带状纹（蟒带），说明里面可能有绿。','边上有一道裂，但从外面看不出它有多深。'],knowledge:['crust','songhua']},
+    {id:'light',name:'强光手电',prompt:'把手电拖到石头一侧，贴着石面慢慢移。光能透进去多少，说明石头有多透。',targets:[
+      {id:'glow',x:38,y:50,label:'光透进了石头'},
+      {id:'cotton',x:54,y:46,label:'光里浮出一团白絮（棉）'},
+      {id:'break',x:67,y:72,label:'亮带被边裂截断'}],
+      lines:['光透得深，说明透光好（水头长）；里面有白絮（棉）。','亮带在边裂处断开，所以打灯不能排除裂。'],knowledge:['light']},
+    {id:'window',name:'磨头',prompt:'把磨头拖到石头上，再点一个位置，磨开一小块外皮，看看里面。磨掉的皮没法复原，选哪一处你要想好。',knowledge:['quality']}
+  ];
+  YuShen.cutSites={
+    color:{x:43,y:49,label:'色带边',lines:['窗口里露出鲜绿色。','边裂比表面看起来更深。']},
+    edge:{x:66,y:62,label:'靠裂处',lines:['窗口里是绿色，但一道裂穿过了小窗。','裂从外皮一直延伸进窗口。']},
+    thick:{x:38,y:66,label:'皮厚处',lines:['这里露出淡绿，白絮较多。','这一处偏淡，不能代表整块。']}
+  };
+})();

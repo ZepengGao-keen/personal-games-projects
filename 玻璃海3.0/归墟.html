@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7a7d80">
+<meta name="description" content="归墟：风、岩层与无底之谷。可交互的宁静洪荒场景。">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<title>归墟</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#7a7d80;color:#eeece4;font-family:system-ui,"Microsoft YaHei",sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,transform .25s}button:hover{background:#555957;transform:translateY(-2px)}button:active{transform:translateY(0) scale(.96)}button:focus-visible,canvas:focus-visible{outline:2px solid #e8e5d9;outline-offset:5px}button:disabled{opacity:.4;cursor:wait}::selection{background:#a8a49a;color:#20272a}
+#loading{position:fixed;inset:0;z-index:5;display:grid;place-content:center;text-align:center;background:#7a7d80;transition:opacity 1.8s ease;pointer-events:none}#loading h1{font-family:"Songti SC","SimSun",serif;font-size:32px;font-weight:400;letter-spacing:.45em;margin:0;padding-left:.45em}#loading p{max-width:320px;line-height:1.8;font-size:13px;color:#f3f0e9}#loading.done{opacity:0}#loading.error{pointer-events:auto}#loading button{padding:12px 24px;background:#444b4d;margin-top:14px;border-radius:4px}
+#hint{position:fixed;bottom:max(32px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;background:rgba(36,43,44,.82);border-radius:4px;transition:opacity .8s;white-space:nowrap}#hint button{background:transparent;min-height:44px;padding:0 16px;font-size:12px;letter-spacing:.06em}#hint button:hover{background:#555957}#hint .close{padding:0;width:44px;font-size:20px}#hint[hidden]{display:none}
+#tools{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));display:flex;gap:10px}.icon{display:grid;place-items:center;width:44px;height:44px;background:rgba(36,43,44,.76);border-radius:50%}.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.icon[aria-pressed="true"]{color:#c7c4b7}.off-mark{display:none}#sound[data-muted="true"] .off-mark{display:block}#sound[data-muted="true"] .waves{display:none}
+@media(max-width:600px){#tools{right:16px;bottom:max(20px,env(safe-area-inset-bottom))}#hint{bottom:84px}}
+@media(prefers-reduced-motion:reduce){button,#loading,#hint{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="loading" role="status"><h1>归墟</h1><p id="loadStatus">正在凝结岩层</p></div>
+<main><canvas id="world" tabindex="0" aria-label="归墟深渊。拖动环绕，滚轮或双指缓慢缩放，方向键环绕，空格暂停自动环绕，M 键静音。"></canvas></main>
+<div id="hint" hidden><button id="enableSound">点击开启声音</button><button class="close" id="dismiss" aria-label="关闭声音提示">×</button></div>
+<div id="tools">
+<button class="icon" id="backToShip" aria-label="返回沉船" title="返回沉船"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h16"/></svg></button>
+<button class="icon" id="motion" aria-label="暂停自动环绕" title="暂停自动环绕 · 空格" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="motionPath" d="M9 6v12M15 6v12"/></svg></button>
+<button class="icon" id="sound" data-muted="true" aria-label="开启声音" title="开启声音 · M" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="waves" d="M15 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/><path class="off-mark" d="m16 9 5 6m0-6-5 6"/></svg></button>
+</div>
+<script>
+document.getElementById('backToShip').onclick=()=>location.assign(new URL('玻璃海3.0-沧溟有灵.html#wreck-cabin',location.href).href);
+window.sceneReady=false;
+window.showFailure=function(message){const el=document.getElementById('loading');el.className='error';document.getElementById('loadStatus').textContent=message;if(!el.querySelector('button')){const b=document.createElement('button');b.textContent='重新加载';b.onclick=()=>location.reload();el.append(b)}};
+window.loadWatch=setTimeout(()=>{if(!window.sceneReady)showFailure('加载较慢，请检查网络是否可连接 Three.js CDN，然后重新加载。')},25000);
+</script>
+<script type="module">
+try {
+const THREE=await import('three');
+const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+const canvas=document.getElementById('world'),loading=document.getElementById('loading');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#7a7d80');scene.fog=new THREE.FogExp2('#7a7d80',.0058);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1200);camera.position.set(0,64,108);
+const controls=new OrbitControls(camera,canvas);controls.target.set(0,-8,0);controls.enableDamping=true;controls.dampingFactor=.04;controls.enablePan=false;controls.minPolarAngle=.6;controls.maxPolarAngle=1.3;controls.minDistance=45;controls.maxDistance=150;controls.rotateSpeed=.36;controls.enableZoom=false;controls.autoRotateSpeed=.18;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,interacting=false,lastInteraction=-20;
+const clock=new THREE.Clock();let time=0,zoomVelocity=0,pinchDistance=0;const pointers=new Map();
+controls.addEventListener('start',()=>{interacting=true;lastInteraction=time});controls.addEventListener('end',()=>{interacting=false;lastInteraction=time});
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoomVelocity+=THREE.MathUtils.clamp(e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1),-120,120)*.00024;lastInteraction=time},{passive:false});
+canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pinchDistance=0});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinchDistance)zoomVelocity+=THREE.MathUtils.clamp((pinchDistance-d)*.0015,-.045,.045);pinchDistance=d;lastInteraction=time}});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{pointers.delete(e.pointerId);pinchDistance=0});
+let seed=85732;function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const fract=x=>x-Math.floor(x),mix=THREE.MathUtils.lerp,smooth=(a,b,x)=>{x=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+function hash(x,y){return fract(Math.sin(x*127.1+y*311.7)*43758.5453123)}
+function noise(x,y){const ix=Math.floor(x),iy=Math.floor(y);let fx=fract(x),fy=fract(y);fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);return mix(mix(hash(ix,iy),hash(ix+1,iy),fx),mix(hash(ix,iy+1),hash(ix+1,iy+1),fx),fy)*2-1}
+function fbm(x,y,oct=5){let sum=0,amp=.5;for(let i=0;i<oct;i++){sum+=noise(x,y)*amp;x=x*2.03+13.2;y=y*2.03-7.6;amp*=.5}return sum}
+function rimRadius(a){
+ const ellipse=45/Math.sqrt((Math.cos(a)/1.13)**2+(Math.sin(a)/.72)**2);
+ return ellipse+7.2*Math.sin(3*a+.7)+5.3*Math.sin(5*a-1.2)+2.4*Math.sin(9*a+.3);
+}
+const mountainPeaks=[[-95,-65,38,30,39],[-38,-112,49,37,31],[38,-104,40,28,36],[110,-59,44,32,28],[124,26,32,29,42],[-127,35,29,31,34],[-72,119,18,34,29],[73,126,16,35,29]];
+function mountainHeight(x,z){let h=0;for(const [px,pz,amp,wx,wz] of mountainPeaks){const dx=(x-px)/wx,dz=(z-pz)/wz;h+=amp*Math.exp(-(dx*dx+dz*dz)*1.2)}return h*(.83+.42*fbm(x*.047,z*.047,4))}
+
+function rimY(a){return -1.4+1.5*Math.sin(a*3+.8)+.6*Math.sin(a*8)}
+function landHeight(x,z){const r=Math.hypot(x,z),a=Math.atan2(z,x),edge=r-rimRadius(a);const rolling=mountainHeight(x,z)+3.2+8*fbm(x*.026,z*.026)+1.2*fbm(x*.16,z*.16,3);let bed=0;for(let j=0;j<4;j++){const angle=j*1.54+.42,along=x*Math.cos(angle)+z*Math.sin(angle),across=-x*Math.sin(angle)+z*Math.cos(angle);bed+=2.6*Math.exp(-Math.pow((across-5*Math.sin(along*.035+j))/3.7,2))*smooth(48,82,along)}const shoulder=2.1*Math.exp(-Math.pow((edge-7)/5,2));return mix(rimY(a),rolling-bed,smooth(0,22,edge))+shoulder}
+function rockTexture(){const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d'),im=ctx.createImageData(512,512);for(let y=0;y<512;y++)for(let x=0;x<512;x++){const n=fbm(x*.035,y*.035),grain=rand()-.5;const streak=Math.pow(Math.abs(Math.sin(y*.16+fbm(x*.016,y*.04)*7)),15);const v=170+n*67+grain*38-streak*18,i=(y*512+x)*4;im.data[i]=v;im.data[i+1]=v*.98;im.data[i+2]=v*.94;im.data[i+3]=255}ctx.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t}
+const stoneTex=rockTexture();
+const material=new THREE.MeshStandardMaterial({color:'#e3ded3',map:stoneTex,bumpMap:stoneTex,bumpScale:.48,roughness:.97,metalness:0,vertexColors:true});
+const palette=['#3a2a1e','#3a2018','#1e2a2a','#4a4a4a'].map(c=>new THREE.Color(c));
+function rockColor(x,y,z,depth=0){const n=fbm(x*.07,z*.07),c=palette[3].clone().lerp(palette[n>0?0:2],.3+Math.abs(n)*.4);c.lerp(palette[1],.06);c.multiplyScalar(2.9+noise(x*.65,z*.65)*.45);c.lerp(new THREE.Color('#0a0a0c'),depth*.88);return c}
+const ground=new THREE.PlaneGeometry(400,400,256,256);ground.rotateX(-Math.PI/2);
+const gp=ground.attributes.position,colors=[],sourceR=[];
+for(let i=0;i<gp.count;i++){let x=gp.getX(i),z=gp.getZ(i),r=Math.hypot(x,z),a=Math.atan2(z,x);sourceR[i]=r;const nr=Math.max(r,55)+(rimRadius(a)-55)*Math.exp(-Math.max(0,r-55)/35);if(r>0){x=x/r*nr;z=z/r*nr}else{x=0;z=0}const y=landHeight(x,z);gp.setXYZ(i,x,y,z);const c=rockColor(x,y,z);colors.push(c.r,c.g,c.b)}
+const oldIndex=ground.index.array,indices=[];for(let i=0;i<oldIndex.length;i+=3){const a=oldIndex[i],b=oldIndex[i+1],c=oldIndex[i+2];if(Math.max(sourceR[a],sourceR[b],sourceR[c])>55)indices.push(a,b,c)}ground.setIndex(indices);ground.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));ground.computeVertexNormals();const groundMat=material.clone();groundMat.map=stoneTex.clone();groundMat.map.repeat.set(32,32);groundMat.bumpMap=groundMat.map;groundMat.bumpScale=.65;const groundMesh=new THREE.Mesh(ground,groundMat);groundMesh.receiveShadow=true;groundMesh.castShadow=true;scene.add(groundMesh);
+// Continuous layer boundaries: every adjoining ring shares the exact same sampled contour.
+const collarV=[],collarUV=[],collarC=[],collarI=[];
+for(let j=0;j<=4;j++)for(let i=0;i<=192;i++){const a=(i%192)/192*Math.PI*2,r=rimRadius(a)-.45+j*1.1,x=Math.cos(a)*r,z=Math.sin(a)*r,y=j===0?rimY(a)-.35:landHeight(x,z)+.025;collarV.push(x,y,z);collarUV.push(x/12,z/12);const c=rockColor(x,y,z);collarC.push(c.r,c.g,c.b)}
+for(let j=0;j<4;j++)for(let i=0;i<192;i++){const a=j*193+i,b=a+193;collarI.push(a,b,a+1,b,b+1,a+1)}
+const collarG=new THREE.BufferGeometry();collarG.setAttribute('position',new THREE.Float32BufferAttribute(collarV,3));collarG.setAttribute('uv',new THREE.Float32BufferAttribute(collarUV,2));collarG.setAttribute('color',new THREE.Float32BufferAttribute(collarC,3));collarG.setIndex(collarI);collarG.computeVertexNormals();const collarM=material.clone();collarM.side=THREE.DoubleSide;const collar=new THREE.Mesh(collarG,collarM);collar.receiveShadow=true;scene.add(collar);
+const radii=[55,47,38,29,21,14,8];
+function wallPoint(layer,t,a){const s=layer+t,r=mix(radii[layer],radii[layer+1],.4*t+.6*smooth(0,.38,t)),lip=Math.sin(Math.PI*t);const rough=fbm(Math.cos(a)*8+s*.18,Math.sin(a)*8+s*.22,4);const radial=r*(rimRadius(a)/55)+lip*(2.1+rough*3.8+Math.sin(a*39+s*2)*.42)*Math.min(1,r/20)+(layer===0?.8*(1-t):0);const y=rimY(a)-s*17+Math.sin(t*Math.PI*2)*.85+lip*rough*.85;return [Math.cos(a)*radial,y,Math.sin(a)*radial]}
+for(let layer=0;layer<6;layer++){const vertices=[],uv=[],cs=[],ix=[],segments=96,rows=18;for(let j=0;j<=rows;j++)for(let i=0;i<=segments;i++){const a=(i%segments)/segments*Math.PI*2,t=j/rows,[x,y,z]=wallPoint(layer,t,a);vertices.push(x,y,z);uv.push(i/segments*14,(layer+t)*2.8);const c=rockColor(x,y,z,(layer+t)/6);const strata=.83+.17*Math.sin((layer+t)*28+fbm(x*.13,z*.13)*2);c.multiplyScalar(strata);cs.push(c.r,c.g,c.b)}for(let j=0;j<rows;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;ix.push(a,a+1,b,b,a+1,b+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));g.setIndex(ix);g.computeVertexNormals();const mat=material.clone();mat.side=THREE.DoubleSide;mat.bumpScale=1.1;mat.emissive=new THREE.Color('#71695f');mat.emissiveMap=stoneTex;mat.emissiveIntensity=.12*(1-layer/7);const wall=new THREE.Mesh(g,mat);wall.receiveShadow=true;wall.castShadow=true;scene.add(wall)}
+function boulderGeometry(){const g=new THREE.IcosahedronGeometry(1,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=1+fbm(x*3+z,y*3)*.28;p.setXYZ(i,x*n,y*n,z*n)}g.computeVertexNormals();return g}
+const boulderGeo=boulderGeometry(),boulderMat=new THREE.MeshStandardMaterial({color:'#59564e',map:stoneTex,bumpMap:stoneTex,bumpScale:.16,roughness:.98});
+const fragments=new THREE.InstancedMesh(boulderGeo,boulderMat,240),fragmentDummy=new THREE.Object3D();
+for(let i=0;i<240;i++){const layer=Math.floor(i/40),a=rand()*Math.PI*2,t=.08+rand()*.8,[x,y,z]=wallPoint(layer,t,a);fragmentDummy.position.set(x*.993,y,z*.993);fragmentDummy.rotation.set(rand()*.2,-a,rand()*.3);const s=(.8+rand()*1.9)*(1-layer*.08);fragmentDummy.scale.set(s*.75,s*.35,s*(1.6+rand()));fragmentDummy.updateMatrix();fragments.setMatrixAt(i,fragmentDummy.matrix);fragments.setColorAt(i,new THREE.Color('#b1a89b').multiplyScalar(1-layer*.12))}fragments.receiveShadow=true;fragments.castShadow=true;scene.add(fragments);
+for(let i=0;i<26;i++){const a=rand()*Math.PI*2,r=63+rand()*45,x=Math.cos(a)*r,z=Math.sin(a)*r,s=1.3+rand()*2.4;const m=new THREE.Mesh(boulderGeo,boulderMat);m.scale.set(s*(1+rand()),s*.5,s*(.7+rand()));m.rotation.set(rand()*.3,rand()*6,rand()*.2);m.position.set(x,landHeight(x,z)+s*.13,z);m.castShadow=true;m.receiveShadow=true;scene.add(m)}
+const pebbles=new THREE.InstancedMesh(boulderGeo,boulderMat,500),dummy=new THREE.Object3D();for(let i=0;i<500;i++){const a=rand()*6.283,r=58+rand()*115,x=Math.cos(a)*r,z=Math.sin(a)*r,s=.12+rand()*.65;dummy.position.set(x,landHeight(x,z),z);dummy.scale.set(s*1.6,s*.55,s);dummy.rotation.set(rand(),rand()*6,rand());dummy.updateMatrix();pebbles.setMatrixAt(i,dummy.matrix)}pebbles.receiveShadow=true;scene.add(pebbles);
+for(let i=0;i<33;i++){const a=i/33*Math.PI*2,r=235+rand()*35,s=12+rand()*18;const m=new THREE.Mesh(boulderGeo,boulderMat);m.position.set(Math.cos(a)*r,-3,Math.sin(a)*r);m.scale.set(s,3+rand()*4,s*.6);m.rotation.y=rand()*6;scene.add(m)}
+const horizonG=new THREE.RingGeometry(180,560,128,16);horizonG.rotateX(-Math.PI/2);const hp=horizonG.attributes.position;for(let i=0;i<hp.count;i++)hp.setY(i,-5+fbm(hp.getX(i)*.025,hp.getZ(i)*.025)*3);horizonG.computeVertexNormals();const horizonM=groundMat.clone();horizonM.vertexColors=false;horizonM.color.set('#545049');scene.add(new THREE.Mesh(horizonG,horizonM));
+
+// Clustered broadleaf forest with irregular, multi-lobed crowns and real trunks.
+const forestSites=[];
+for(let attempt=0;attempt<6000&&forestSites.length<720;attempt++){
+ const x=(rand()-.5)*360,z=(rand()-.5)*360,r=Math.hypot(x,z);
+ if(r<78||r>182||mountainHeight(x,z)<5||fbm(x*.027+24,z*.027)<-.22)continue;
+ const y=landHeight(x,z),slope=Math.hypot(landHeight(x+1,z)-y,landHeight(x,z+1)-y);
+ if(slope>1.45)continue;
+ forestSites.push({x,z,y,h:3.3+rand()*5.0,w:1.6+rand()*1.65});
+}
+const trunkMat=new THREE.MeshStandardMaterial({color:'#4b4934',roughness:1});
+const leavesMat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.96});
+const trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.24,1,6),trunkMat,forestSites.length);
+const crowns=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),leavesMat,forestSites.length*4);
+const treeDummy=new THREE.Object3D();
+forestSites.forEach((p,i)=>{
+ treeDummy.position.set(p.x,p.y+p.h*.42,p.z);treeDummy.rotation.set(0,rand()*6.28,0);treeDummy.scale.set(1,p.h*.84,1);treeDummy.updateMatrix();trunks.setMatrixAt(i,treeDummy.matrix);
+ for(let j=0;j<4;j++){const a=rand()*6.28,spread=j===0?0:p.w*.62;
+ treeDummy.position.set(p.x+Math.cos(a)*spread,p.y+p.h*(j===0?.87:.65+rand()*.15),p.z+Math.sin(a)*spread);
+ treeDummy.rotation.set(rand()*.4,rand()*6.28,rand()*.25);treeDummy.scale.set(p.w*(.65+rand()*.35),p.h*(.27+rand()*.12),p.w*(.6+rand()*.35));treeDummy.updateMatrix();crowns.setMatrixAt(i*4+j,treeDummy.matrix);
+ crowns.setColorAt(i*4+j,new THREE.Color().setHSL(.27+rand()*.055,.42+rand()*.16,.17+rand()*.13));
+ }
+});
+trunks.name='山林树干';crowns.name='茂密阔叶林';trunks.castShadow=true;crowns.castShadow=true;crowns.receiveShadow=true;scene.add(trunks,crowns);
+window.guixuLandscape={trees:forestSites.length,rimSamples:Array.from({length:192},(_,i)=>rimRadius(i/192*Math.PI*2)),peaks:mountainPeaks.length};
+
+const sky=new THREE.Mesh(new THREE.SphereGeometry(650,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{top:{value:new THREE.Color('#5a5f66')},bottom:{value:new THREE.Color('#a8a49a')}},vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 top;uniform vec3 bottom;varying vec3 vP;void main(){float h=smoothstep(-.06,.7,normalize(vP).y);gl_FragColor=vec4(mix(bottom,top,h),1.);#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'.replace(';#include',';\n#include')}));scene.add(sky);
+function cloudTexture(){const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d'),im=ctx.createImageData(256,256);for(let y=0;y<256;y++)for(let x=0;x<256;x++){const n=fbm(x*.024,y*.024,5),edge=1-smooth(.55,1,Math.hypot(x-128,y-128)/128),i=(y*256+x)*4;im.data[i]=195;im.data[i+1]=195;im.data[i+2]=188;im.data[i+3]=Math.max(0,n+.23)*230*edge}ctx.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const cloudTex=cloudTexture(),clouds=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(920,920),new THREE.MeshBasicMaterial({map:cloudTex,transparent:true,opacity:.38,depthWrite:false,side:THREE.DoubleSide,fog:false}));m.rotation.x=-Math.PI/2;m.rotation.z=i*1.8;m.position.y=95+i*24;scene.add(m);clouds.push(m)}
+const sun=new THREE.DirectionalLight('#d8d8d0',1.2);sun.position.set(-90,62,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:1,far:300});sun.shadow.bias=-.0003;sun.shadow.normalBias=.7;sun.shadow.radius=4;scene.add(sun);scene.add(new THREE.HemisphereLight('#7a8088','#2a2018',.52));scene.add(new THREE.AmbientLight('#b8c5b5',.55));const innerLight=new THREE.PointLight('#4a4a48',.25,50);innerLight.position.set(0,-22,0);scene.add(innerLight);
+// Soft radial veils erase the terminus without exposing a flat disk edge.
+for(let i=0;i<13;i++){const depth=18+i*7;const radius=mix(49,10,i/12);const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{opacity:{value:.075+i*.018}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 vUv;uniform float opacity;void main(){float r=length(vUv-.5)*2.;gl_FragColor=vec4(vec3(.022,.025,.029),opacity*(1.-smoothstep(.5,1.,r)));}'});const m=new THREE.Mesh(new THREE.PlaneGeometry(radius*2.15,radius*2.15),mat);m.rotation.x=-Math.PI/2;m.position.y=-depth;scene.add(m)}
+const bottom=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshBasicMaterial({color:'#0a0a0c',fog:false,side:THREE.DoubleSide}));bottom.rotation.x=-Math.PI/2;bottom.position.y=-107;scene.add(bottom);
+// Audio graph is created only from a trusted gesture; oscillators also drive slow envelopes.
+let audio=null,master=null,muted=true,audioBusy=false,userSoundChoice=false;
+const soundBtn=document.getElementById('sound'),hint=document.getElementById('hint');
+function syncSound(){soundBtn.dataset.muted=String(muted);soundBtn.setAttribute('aria-pressed',String(muted));soundBtn.setAttribute('aria-label',muted?'开启声音':'静音');soundBtn.title=(muted?'开启声音':'静音')+' · M'}
+function buildAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('当前浏览器不支持 Web Audio');audio=new AC();master=audio.createGain();master.gain.value=0;master.connect(audio.destination);const low=audio.createBiquadFilter();low.type='lowpass';low.frequency.value=100;low.Q.value=.5;low.connect(master);for(const f of [49,49.45]){const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(low);o.start()}
+const buffer=audio.createBuffer(1,audio.sampleRate*8,audio.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;const wind=audio.createBufferSource();wind.buffer=buffer;wind.loop=true;const band=audio.createBiquadFilter();band.type='bandpass';band.frequency.value=580;band.Q.value=.55;const wg=audio.createGain();wg.gain.value=.16;wind.connect(band).connect(wg).connect(master);wind.start();function lfo(param,f,amount){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.value=amount;o.connect(g).connect(param);o.start()}lfo(wg.gain,1/12,.055);lfo(band.frequency,1/37,130);for(const [f,period] of [[220,23],[330.2,31]]){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.value=.018;o.connect(g).connect(master);lfo(g.gain,1/period,.014);o.start()}}
+async function setSound(on){if(audioBusy)return;audioBusy=true;try{if(on&&!audio)buildAudio();if(on)await audio.resume();muted=!on;if(master)master.gain.setTargetAtTime(on && !document.hidden ? .11 : 0,audio.currentTime,1.2);hint.hidden=true;syncSound()}catch(error){muted=true;syncSound();hint.hidden=false;document.getElementById('enableSound').textContent='声音未启动，点击重试';console.warn(error)}finally{audioBusy=false}}
+function firstGesture(e){if(!window.sceneReady||userSoundChoice||e.target.closest('button')||e.type==='keydown'&&(['Tab','Shift','Control','Alt','Meta','m','M'].includes(e.key)))return;userSoundChoice=true;setSound(true)}
+document.addEventListener('pointerdown',firstGesture);document.addEventListener('keydown',firstGesture);
+soundBtn.onclick=()=>{userSoundChoice=true;setSound(muted)};document.getElementById('enableSound').onclick=()=>{userSoundChoice=true;setSound(true)};document.getElementById('dismiss').onclick=()=>{userSoundChoice=true;hint.hidden=true};
+const motionBtn=document.getElementById('motion');function syncMotion(){motionBtn.setAttribute('aria-pressed',String(paused));motionBtn.setAttribute('aria-label',paused?'开启自动环绕':'暂停自动环绕');motionBtn.title=(paused?'开启自动环绕':'暂停自动环绕')+' · 空格';document.getElementById('motionPath').setAttribute('d',paused?'m9 5 10 7-10 7Z':'M9 6v12M15 6v12')}motionBtn.onclick=()=>{paused=!paused;syncMotion()};syncMotion();reduced.addEventListener('change',e=>{paused=e.matches;syncMotion()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON')return;if(e.code==='Space'){e.preventDefault();motionBtn.click()}if(e.key.toLowerCase()==='m'){userSoundChoice=true;setSound(muted)}if(e.target===canvas&&e.key.startsWith('Arrow')){e.preventDefault();lastInteraction=time;const offset=camera.position.clone().sub(controls.target),s=new THREE.Spherical().setFromVector3(offset);if(e.key==='ArrowLeft')s.theta+=.045;if(e.key==='ArrowRight')s.theta-=.045;if(e.key==='ArrowUp')s.phi-=.025;if(e.key==='ArrowDown')s.phi+=.025;s.phi=THREE.MathUtils.clamp(s.phi,.6,1.3);camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(s))}});
+document.addEventListener('visibilitychange',()=>{if(audio&&master)master.gain.setTargetAtTime(document.hidden||muted?0:.11,audio.currentTime,.4);clock.getDelta()});
+function resize(){camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<600?66:55;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))}addEventListener('resize',resize);resize();
+const AIR_MIN=Math.max(58,...Array.from({length:384},(_,i)=>rimRadius(i/384*Math.PI*2)+5));const lastSafe=camera.position.clone();let frame=0;
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(document.hidden)return;time+=dt;const k=1-Math.pow(.95,dt*60);controls.autoRotate=!paused&&!interacting&&time-lastInteraction>10;controls.update(dt);
+if(Math.abs(zoomVelocity)>.00001){const off=camera.position.clone().sub(controls.target);off.multiplyScalar(Math.exp(zoomVelocity*dt*60));camera.position.copy(controls.target).add(off);zoomVelocity*=Math.pow(.84,dt*60)}
+// The soft guard band starts outside the absolute boundary. If input crosses it,
+// blend from the last safe pose, so no rendered frame can enter the opening.
+let r=Math.hypot(camera.position.x,camera.position.z);if(r<AIR_MIN||r>165||camera.position.y<20||camera.position.y>130){const desired=camera.position.clone(),safeR=THREE.MathUtils.clamp(r,AIR_MIN+.05,164.95);if(r>0){desired.x*=safeR/r;desired.z*=safeR/r}else{desired.x=lastSafe.x;desired.z=lastSafe.z}desired.y=THREE.MathUtils.clamp(desired.y,20.05,129.95);camera.position.copy(lastSafe).lerp(desired,k);zoomVelocity*=.6}
+r=Math.hypot(camera.position.x,camera.position.z);if(r<AIR_MIN+4){const targetR=mix(r,AIR_MIN+4,k);camera.position.x*=targetR/r;camera.position.z*=targetR/r}const finalR=Math.hypot(camera.position.x,camera.position.z);if(finalR<AIR_MIN+.05){camera.position.x*=(AIR_MIN+.05)/finalR;camera.position.z*=(AIR_MIN+.05)/finalR}camera.position.y=Math.max(camera.position.y,landHeight(camera.position.x,camera.position.z)+8);camera.lookAt(controls.target);lastSafe.copy(camera.position);
+if(!paused)clouds.forEach((c,i)=>c.rotation.z+=dt*(.0005+i*.00016));renderer.render(scene,camera);
+if(frame++===2){window.sceneReady=true;clearTimeout(window.loadWatch);loading.classList.add('done');hint.hidden=false;setTimeout(()=>{loading.hidden=true},1900)}
+window.guixuStats={ready:window.sceneReady,triangles:renderer.info.render.triangles,camera:{radius:Math.hypot(camera.position.x,camera.position.z),y:camera.position.y},audio:audio?.state||'not-started',muted,paused};
+}animate();
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();loading.hidden=false;showFailure('图形上下文已暂停，请重新加载场景。');if(master)master.gain.setTargetAtTime(0,audio.currentTime,.2)});
+}catch(error){clearTimeout(window.loadWatch);showFailure('场景未能载入。请使用支持 WebGL 的新版浏览器，并检查 CDN 网络连接。');console.error(error)}
+</script>
+</body>
+</html>

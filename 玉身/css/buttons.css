@@ -1,0 +1,126 @@
+/* Shared button palette and states. Scene styles still own position and hit geometry. */
+:root {
+  --button-ink:#fff0d1;
+  --jade-green-film:linear-gradient(151deg,#a0c3a451 0%,#537e6740 14%,transparent 31%,#173a2c7d 75%),
+    linear-gradient(100deg,#10372de8,#235642aa 55%,#143b30e8),url("../assets/art/b2/slab-band.jpg");
+  --jade-white-film:radial-gradient(ellipse at 28% 15%,#fffdf7d9,transparent 66%),
+    linear-gradient(115deg,#e8e1cbc9,#f7f2e6b8 51%,#daceb1d4),url("../assets/art/b2/polish-clean.jpg");
+  --button-gold:#d9b878;
+  --button-focus:#ffe3a6;
+  --button-off:#c9d2c5;
+  --button-off-bg:#293831;
+}
+:is(#screen, header, dialog) :is(button:not(.term,.polish-mark), [role="button"]) {
+  --control-bg:#234837;
+  --control-surface:var(--jade-green-film);
+  --control-glint:#dfedc16b;
+  --control-ink:var(--button-ink);
+  --control-hover:#315347;
+  --control-down:#142b23;
+  --control-border:#8c9e82;
+  --control-shadow:#142821;
+  --jade-facet:inset 0 1px 1px var(--control-glint),inset 0 -2px 4px #17281c33;
+  --jade-raised:var(--jade-facet),0 2px 0 var(--control-shadow),0 4px 10px #08140e38;
+  box-sizing:border-box;min-width:0;max-width:100%;
+  min-height:44px;
+  background-color:var(--control-bg);
+  background-image:var(--control-surface);
+  background-size:100% 100%,100% 100%,cover;
+  background-position:center,center,center 46%;
+  color:var(--control-ink);
+  border:1px solid var(--control-border);border-radius:7px;
+  box-shadow:var(--jade-raised);
+  line-height:1.25;white-space:normal;overflow-wrap:anywhere;
+  transition:background-color .13s,border-color .13s,box-shadow .13s;
+}
+:is(#screen,header,dialog) :is(button,[role="button"]):is([data-story-progress],#intro-next,#handoff-end-replay) {
+  --control-bg:#e8dfc9;--control-hover:#fff8e8;--control-down:#c9ba96;
+  --control-surface:var(--jade-white-film);--control-ink:#26372c;--control-glint:#fffdf1;
+  --control-border:#d2ba81;--control-shadow:#706246;
+  min-height:52px;border-width:2px;font-weight:700;
+}
+:is(#screen,header,dialog) :is(#cut-confirm,#confirm-reset) {
+  --control-bg:#e8dfc9;--control-hover:#fff8e8;--control-down:#cab998;
+  --control-surface:var(--jade-white-film);--control-ink:#3c2c1e;--control-glint:#fffdf1;
+  --control-border:#826336;--control-shadow:#5c4b2d;
+  border:3px double var(--control-border);font-weight:700;
+}
+:is(#screen,header,dialog) :is(button:not(.term,.polish-mark),[role="button"]):is([aria-pressed="true"],[aria-selected="true"]) {
+  --control-bg:#445638;--control-hover:#526747;--control-down:#36482c;
+  --control-border:#e1c787;
+  box-shadow:inset 3px 0 #e1c787,inset 0 0 10px #c6ed8e60,var(--jade-raised);
+}
+@media(hover:hover){
+  :is(#screen, header, dialog) :is(button:not(.term,.polish-mark),[role="button"]):hover:not(:disabled,[aria-disabled="true"]) {
+    background-color:var(--control-hover);
+    border-color:var(--button-gold);
+    filter:brightness(1.12);
+  }
+}
+:is(#screen,header,dialog) :is(button:not(.term,.polish-mark),[role="button"]):is(:active,.handoff-pressing):not(:disabled,[aria-disabled="true"]) {
+  background-color:var(--control-down);box-shadow:inset 0 2px 6px #0b17127a;filter:brightness(.91);
+}
+:is(#screen,header,dialog) :is(button:not(.polish-mark),[role="button"]):focus-visible {
+  outline:2px solid var(--button-focus);outline-offset:2px;
+}
+:is(#screen,header,dialog) :is(button:not(.term,.polish-mark),[role="button"]):is(:disabled,[aria-disabled="true"]) {
+  color:var(--button-off);background:var(--button-off-bg);border-color:#788879;
+  box-shadow:none;opacity:1;cursor:default;
+}
+:is(header nav,.guide-hud,.mountain-hud,.cut-top,.craft-top,.archive-top,.handoff-top) button {
+  padding:4px 8px;font-size:.85rem;
+}
+:is(#screen,header) :is(.actions,.cut-switch,.craft-choices,.archive-tools,.polish-grits) {gap:8px}
+#screen :is(.archive-tool-object,.bench-tool) {cursor:grab}
+#screen :is(.archive-tool-object,.bench-tool):active {cursor:grabbing}
+#screen .bench-tool:not(:disabled,[aria-pressed="true"]) {--control-bg:#182f2870;--control-surface:none;--control-border:#8d9c7766;--control-shadow:transparent}
+#screen .archive-tool-object {min-height:55px}
+#screen #handoff-press {width:min(100%,18rem);font-weight:700}
+#screen #handoff-press.handoff-pressing {color:#fff7d4;border-color:var(--button-gold)}
+#screen .wax-target {
+  --control-bg:#e8dfc9;--control-hover:#fff8e8;--control-down:#c9ba96;
+  --control-surface:var(--jade-white-film);--control-ink:#26372c;
+  --control-border:#ebce99;min-width:44px;min-height:44px;border-radius:50%;
+}
+#screen .wax-color-target {--control-bg:#365b3c;--control-hover:#48654a;--control-surface:var(--jade-green-film);--control-ink:var(--button-ink)}
+#screen .handoff-marker {padding:4px 7px;font-size:.83rem}
+#screen #home-score {--control-bg:#e8dfc9;--control-surface:var(--jade-white-film);--control-ink:#26372c;--control-border:#c5a46c}
+html:has(#screen [data-story-progress]) {scroll-padding-block-end:calc(72px + env(safe-area-inset-bottom,0px))}
+@media(max-width:700px){
+  /* These controls share the reading area with measurements and tool feedback. */
+  #screen :is(.cut-bench #cut-place,.cut-bench #cut-tutorial-next,.archive-notes #archive-compare,.guide-work #advance) {
+    position:static;width:100%;transform:none;
+  }
+  #screen:has(.cut-bench :is(#cut-place,#cut-tutorial-next),.archive-notes #archive-compare,.guide-work #advance):after {display:none}
+  #screen .cut-tutorial {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(#screen,header,dialog) :is(button:not(.term,.polish-mark),[role="button"]) {transition:none}
+}
+
+
+/* Narrow jade inlays on framing surfaces keep the art and working area clear. */
+:is(.cut-top,.craft-top,.archive-top,.handoff-top,.guide-hud,.mountain-hud) {
+  background-image:linear-gradient(100deg,#10271ef0,#193b2de0 57%,#10271ef0),url("../assets/art/b2/slab-band.jpg");
+  background-position:center;
+  background-size:cover;
+  border-bottom-color:#a98e59;
+  box-shadow:inset 0 -1px #d8bc7d40;
+}
+.stage-goal {
+  background-image:linear-gradient(95deg,#21463ae8,#142a23f2 72%),url("../assets/art/b2/slab-band.jpg");
+  background-position:center;
+  background-size:cover;
+}
+.handoff-finale-page {box-shadow:inset 0 0 36px #40715332,0 16px 35px #0c181540}
+#home-link {
+  color:#26372c;
+  border:1px solid #d2ba81;
+  background:var(--jade-white-film) center/cover,#e8dfc9;
+  box-shadow:inset 0 1px #fffdf1,0 2px 4px #0e1e17a0;
+}
+#screen :is(#cut-next,#craft-next,#archive-next) {
+  --control-bg:#e8dfc9;--control-hover:#fff8e8;--control-down:#c9ba96;
+  --control-surface:var(--jade-white-film);--control-ink:#26372c;--control-glint:#fffdf1;
+  --control-border:#d2ba81;--control-shadow:#706246;font-weight:700;
+}

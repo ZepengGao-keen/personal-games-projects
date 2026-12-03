@@ -1,0 +1,212 @@
+body:has(#screen>.handoff-act)>header,body:has(#screen>.handoff-act)>footer {display:none}
+#screen:has(>.handoff-act) {max-width:none;padding:0}
+.handoff-act {min-height:100dvh;background:repeating-linear-gradient(0deg,#e0c39009 0 1px,transparent 1px 4px),radial-gradient(ellipse at 30% 8%,#344c3a,#16291f 62%,#102019);color:#f3dfb5}
+.handoff-top {display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px clamp(8px,4vw,54px);background:#15271e;border-bottom:1px solid #a98b57}
+.handoff-top strong {margin-right:auto}
+.handoff-top button {padding-inline:10px}
+.handoff-content {width:min(1180px,100%);margin:auto;padding:clamp(10px,3vw,30px)}
+.handoff-content h1 {margin:0 0 14px;font-size:clamp(1.7rem,4vw,3rem)}
+.handoff-content h2 {margin:0 0 9px;font-size:1.26rem}
+.handoff-grid {display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:12px;align-items:start}
+.handoff-panel,.handoff-paper {min-width:0;padding:clamp(8px,2vw,16px);border:1px solid #a78d5a;background:#1c3027}
+.handoff-paper {position:relative;isolation:isolate;overflow:hidden;background:#ebddbb;color:#322c21;margin-bottom:8px}
+.handoff-paper-bg {position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.26}
+.handoff-paper-bg img {width:100%;height:100%;object-fit:cover}
+.handoff-panel p,.handoff-paper p {margin:8px 0}
+.handoff-art,.handoff-chip-art,.handoff-rubbing-art {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid #a38b5b}
+.handoff-chip-art,.handoff-rubbing-art {max-height:170px;object-position:center 52%}
+.handoff-list {display:block;margin:8px 0}
+.handoff-list>div {display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px;padding:5px 0;border-top:1px solid #a98e675d}
+.handoff-list dt {font-weight:bold}
+.handoff-list dd {margin:0;overflow-wrap:anywhere}
+.handoff-marker[aria-pressed=true] {background:#4b5f3e;border-color:#ebcb8b}
+.handoff-object {position:relative;isolation:isolate;aspect-ratio:16/9}
+.handoff-object>img,.handoff-damage {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.handoff-damage {pointer-events:none}
+.handoff-old-line {fill:none;stroke:#746345;stroke-width:.68;filter:drop-shadow(.4px .3px .2px #fff0b7)}
+.handoff-chip {fill:#c9b588;stroke:#f8e3a8;stroke-width:.58}
+.handoff-patch {fill:#d0cb9e;stroke:#9b794e;stroke-width:.62;stroke-dasharray:.8 .32}
+.handoff-marker {position:absolute;right:8px;top:var(--mark-y,61%);transform:translateY(-50%);min-height:36px;padding:4px 8px;background:#233b30e8}
+.handoff-marker-new {right:max(8px,calc(100% - var(--mark-x)));top:var(--mark-y)}
+.handoff-materials {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:10px 0}
+.handoff-materials li {display:grid;gap:3px;padding:8px;border:1px solid #92764e;background:#1a2b22}
+.handoff-materials li.handoff-picked {border-color:#d8bc81;background:#3c4b32}
+.handoff-materials li span {font-size:.86rem}
+.handoff-materials li small {color:#f0d094}
+.handoff-clamp {position:relative;aspect-ratio:16/9}
+.handoff-clamp img,.handoff-joint {position:absolute;inset:0;width:100%;height:100%}
+.handoff-joint {pointer-events:none}
+.handoff-join-line {fill:none;stroke:#685540;stroke-width:.36}
+.handoff-join-chip {display:none;fill:#ecd5a3;stroke:#8a5b3c;stroke-width:.4}
+.handoff-clamp-gap .handoff-join-line {stroke:#3a271e;stroke-width:.8}
+.handoff-clamp-chip .handoff-join-chip {display:block}
+.handoff-clamp-joined .handoff-join-line {stroke:#9a8a66;stroke-width:.22}
+.handoff-clamp-joined .handoff-joint {animation:handoff-press-settle .46s ease-out both}
+.handoff-panel:has(.handoff-pressing) .handoff-joint {transform:translateY(2px)}
+@keyframes handoff-press-settle {from{transform:translateY(-2px)}to{transform:translateY(0)}}
+.handoff-pressure {position:relative;height:20px;margin:12px 3px 5px;background:#5b4d37;border:1px solid #c4a573}
+.handoff-pressure-safe {position:absolute;inset:0 auto 0 55%;width:20%;background:#7ca278}
+.handoff-pressure-needle {position:absolute;left:var(--level);top:-4px;bottom:-4px;width:3px;background:#ffdd90;transform:translateX(-50%);box-shadow:0 0 3px #302716}
+#handoff-press,.handoff-sheet {touch-action:none;user-select:none}
+#handoff-press {cursor:grab}
+#handoff-press.handoff-pressing {background:#526240;transform:translateY(1px)}
+.handoff-pressure-value,.handoff-join-status,.handoff-rubbing-status {color:#f0d6a0}
+.handoff-sheet {margin-bottom:8px;border:1px solid #bca16d;background:#d3c293}
+.handoff-print {width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+.handoff-print-final {cursor:default}
+.handoff-print-paper {fill:#e9ddbb}
+.handoff-print-shape {stroke:#34382c;stroke-width:.68;fill:none;opacity:.2}
+.handoff-print-shape[data-ink=clear] {opacity:.87}
+.handoff-print-shape[data-ink=heavy] {opacity:.64;filter:blur(.65px)}
+.handoff-print-shape[data-ink=light] {opacity:.36}
+.handoff-ink-cells {fill:#354139;filter:blur(1px);pointer-events:none}
+.handoff-report-print {width:min(100%,325px);margin:10px 0 0;border:1px solid #ab996f}
+.handoff-report-print figcaption {padding:4px 7px;font-size:.78rem}
+.handoff-case {position:relative;isolation:isolate;aspect-ratio:16/9;border:1px solid #a98d5a;overflow:hidden;background:#182a21}
+.handoff-case-bg {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.handoff-case-piece {position:absolute;left:50%;top:31%;width:47%;height:41%;object-fit:contain;transform:translateX(-50%);mask-image:radial-gradient(ellipse,#000 48%,#000b 64%,transparent 77%);mix-blend-mode:lighten}
+.handoff-case-light {position:absolute;inset:0;background:radial-gradient(ellipse at 50% 25%,#fff0be4a,transparent 65%);pointer-events:none;animation:handoff-light .76s ease-out both}
+@keyframes handoff-light {from{opacity:0}to{opacity:1}}
+.handoff-closing {display:flex;align-items:center;gap:12px;margin:24px 0 12px;color:#dfc796;font-size:.88rem}
+.handoff-box {position:relative;width:90px;height:28px;perspective:170px;background:#2a4031;border:1px solid #9e8456;box-shadow:inset 0 5px #d7c8a16e,0 4px 0 #14271b}
+.handoff-box i {position:absolute;inset:0;transform-origin:50% 0;background:repeating-linear-gradient(0deg,#bba07412 0 1px,transparent 1px 3px),#2d4736;border:1px solid #c6a96e;animation:handoff-close .8s ease-in-out both}
+@keyframes handoff-close {from{transform:rotateX(110deg)}to{transform:rotateX(0)}}
+.handoff-ending {margin:8px 0 0;padding:12px 0;border-top:1px solid #ae945f;color:#ffebbc;font-size:clamp(1.08rem,2.5vw,1.45rem)}
+@media(max-width:750px){
+  .handoff-grid {grid-template-columns:minmax(0,1fr);gap:8px}
+  .handoff-top strong {font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .handoff-case-light,.handoff-box i,.handoff-clamp-joined .handoff-joint {animation:none}
+}
+
+.handoff-tool-tray {grid-template-columns:repeat(2,minmax(0,1fr))}
+.handoff-object:focus-visible {outline:2px solid #edcc88;outline-offset:2px}
+.handoff-tool-hint {color:#efd39e;font-size:.88rem}
+
+.handoff-finale {display:grid;place-items:center;padding:clamp(12px,4vw,42px);text-align:center}
+.handoff-finale-page {
+  width:min(100%,650px);padding:clamp(24px,7vw,64px) clamp(12px,5vw,54px);
+  border:1px solid #a78d5a;outline:1px solid #a78d5a55;outline-offset:-6px;
+  background:radial-gradient(ellipse at 50% 24%,#42644b55,#16281f 76%);
+}
+.handoff-finale h1 {margin:0;font-size:clamp(3.2rem,9vw,6.6rem);line-height:1.1;letter-spacing:.2em;text-indent:.2em}
+.handoff-finale-subtitle {margin:12px 0;color:#e0c28a;letter-spacing:.24em}
+.handoff-finale-acts {
+  display:flex;justify-content:center;flex-wrap:wrap;gap:.35em 1em;
+  margin:24px 0 16px;padding:10px 0;list-style:none;border-block:1px solid #a78d5a80;color:#e9d3a3;
+}
+.handoff-finale-archive {margin:16px 0;color:#e2ca9b;overflow-wrap:anywhere}
+.handoff-finale blockquote {margin:24px 0;color:#ffebbc;line-height:1.75}
+.handoff-finale-actions {display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.home-keyart .home-archive-seal {
+  display:table;margin:12px 0;padding:3px 9px;border:1px solid #e59179;color:#ffdcbd;
+  background:#722f27;letter-spacing:.12em;
+}
+.handoff-finale-page:has(.finale-score) {padding-block:clamp(18px,4vw,36px)}
+.finale-score {text-align:left;padding:12px clamp(10px,4vw,24px);border:1px solid #a78d5a80;background:#12251e}
+.finale-score h2,.finale-score p {margin:4px 0 8px}
+.finale-score h2 {font-size:1rem;color:#e2c897}
+.finale-rank {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.finale-rank strong {font-size:1.55rem;color:#ffe1a2}
+.finale-score dl {margin:6px 0 10px}
+.finale-score dl>div {display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px;padding:3px 0;border-top:1px solid #a78d5a40}
+.finale-score dd {margin:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-variant-numeric:tabular-nums}
+.finale-score dd span {white-space:nowrap;min-width:4em;text-align:right}
+.finale-score meter {width:min(100%,10em);min-width:0;height:8px;accent-color:#8bb9a0}
+
+.handoff-rubbing-meter {margin:8px 0 12px}
+.handoff-rubbing-meter p {margin:4px 0}
+.handoff-rubbing-track {
+  position:relative;height:12px;border:1px solid #ac9369;
+  background:linear-gradient(to right,#584934 0 var(--safe-start),#7b9962 var(--safe-start) var(--safe-end),#584934 var(--safe-end));
+}
+.handoff-rubbing-track::after {
+  content:"";position:absolute;left:clamp(0px,var(--coverage),calc(100% - 2px));inset-block:-2px;width:2px;background:#fff0bc;
+}
+.handoff-rubbing-status[data-ink="clear"] {color:#d5efa7;font-weight:700}
+.handoff-rubbing-status[data-ink="heavy"] {color:#f6bba2}
+
+.handoff-sheet {position:relative;overflow:hidden}
+.handoff-rubbing-meter .handoff-rubbing-status {min-block-size:1.5em}
+.handoff-print-calibrating .handoff-ink-cells ellipse {
+  animation:handoff-ink-land 180ms ease-out both;
+}
+@keyframes handoff-ink-land {from{fill-opacity:0}to{fill-opacity:1}}
+.handoff-rubbing-safe-flash::before {
+  content:"";position:absolute;inset:0 calc(100% - var(--safe-end)) 0 var(--safe-start);
+  pointer-events:none;background:#e5f7b1;animation:handoff-safe-flash 320ms ease-out both;
+}
+@keyframes handoff-safe-flash {from{opacity:.95}to{opacity:0}}
+.handoff-sheet-revealing::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,#f4e9c6,#ded0a9 80%,#fff1cb);
+  animation:handoff-lift-paper 300ms ease-out both;
+}
+@keyframes handoff-lift-paper {
+  from{clip-path:inset(0 0 0 0);opacity:.78}
+  to{clip-path:inset(0 0 0 100%);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .handoff-print-calibrating .handoff-ink-cells ellipse {animation:none}
+  .handoff-rubbing-safe-flash::before,.handoff-sheet-revealing::after {display:none}
+}
+
+.handoff-closing .handoff-box i {animation:none}
+.scene-transition.page>.handoff-seal-motion {
+  display:grid;place-items:center;z-index:2;animation:handoff-seal-scene 660ms both;
+}
+.handoff-seal-packet {position:relative;width:104px;height:85px}
+.handoff-seal-paper {position:absolute;left:16px;width:72px;border:1px solid #c9a96d}
+.handoff-seal-paper {
+  top:0;height:44px;background:repeating-linear-gradient(#efe2bd 0 6px,#decba1 6px 7px);
+  animation:handoff-file-paper 185ms ease-in both;
+}
+@keyframes handoff-file-paper {to{transform:translateY(30px);opacity:0}}
+@keyframes handoff-seal-scene {0%,50%{opacity:1}63%,100%{opacity:0}}
+
+#handoff-rubbing-key {touch-action:none;user-select:none}
+
+.handoff-crate {
+  position:relative;isolation:isolate;aspect-ratio:2.25;width:min(100%,440px);margin:12px auto;
+  perspective:480px;
+}
+.handoff-crate-tray,.handoff-crate-lid {
+  position:absolute;inset:20% 5% 9%;border:2px solid #a78454;border-radius:5px;
+  background:repeating-linear-gradient(2deg,#845f39 0 2px,#68492e 3px 8px);
+  box-shadow:inset 0 0 0 3px #3e2b21,0 8px 14px #0b1713a8;
+}
+.handoff-crate-foam {
+  position:absolute;inset:9% 6%;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse,#e0d7b4,#a29981 80%);border:2px dashed #f0e4c3;
+}
+.handoff-crate-jade {width:65%;height:95%;object-fit:contain;mask-image:radial-gradient(ellipse,#000 54%,transparent 76%)}
+.handoff-crate-lid {z-index:2;transform-origin:50% 0;border-color:#c5a16a}
+.handoff-crate-lid i {position:absolute;inset:12%;border:1px solid #bb9765;background:#47352930}
+.handoff-crate-latch {position:absolute;top:82%;left:45%;width:10%;height:13%;z-index:3;background:#a98750;border:1px solid #ecd3a0;border-radius:2px}
+.handoff-crate-opening .handoff-crate-latch {animation:handoff-unlatch 120ms ease-out both}
+.handoff-crate-opening .handoff-crate-lid {animation:handoff-crate-open 305ms 90ms ease-out both}
+@keyframes handoff-unlatch {to{transform:translateY(34%) rotate(18deg)}}
+@keyframes handoff-crate-open {to{transform:rotateX(106deg)}}
+.handoff-seal-packet {width:min(248px,70vw);height:140px}
+.handoff-seal-packet .handoff-crate {width:100%;margin:12px 0 0}
+.handoff-seal-paper {z-index:2;left:calc(50% - 36px)}
+.handoff-crate-closing .handoff-crate-lid {animation:handoff-crate-close 155ms 175ms ease-out both}
+.handoff-crate-closing .handoff-crate-latch {animation:handoff-unlatch 130ms 200ms ease-out reverse both}
+@keyframes handoff-crate-close {from{transform:rotateX(106deg)}to{transform:rotateX(0)}}
+.handoff-pad-dock {display:flex;align-items:center;gap:8px;min-height:50px;color:#f0d29a}
+.handoff-pad-dock svg {width:53px;height:48px}
+.handoff-pad-in-use .handoff-pad-dock svg {opacity:.18}
+.handoff-pad-floating {pointer-events:none}
+.handoff-pad-grip {fill:none;stroke:#dfc298;stroke-width:1.5}
+.handoff-pad-cloth {fill:#957350;stroke:#e5c591;stroke-width:.65}
+.handoff-pad-tie {fill:none;stroke:#fce6b0;stroke-width:.9;stroke-linecap:round}
+.handoff-pad-fold {fill:none;stroke:#513724;stroke-width:.55;stroke-linecap:round}
+.handoff-pad-contact {fill:none;stroke:#73463a;stroke-width:.9}
+.handoff-pad-pointer {fill:none;stroke:#73463a;stroke-width:.55}
+.is-pressed .handoff-pad-body {transform:scale(1.08,.8);transform-origin:0 0}
+.is-lifting .handoff-pad-body {animation:handoff-pad-lift 250ms ease-out both}
+.is-lifting .handoff-pad-contact,.is-lifting .handoff-pad-pointer {opacity:0}
+@keyframes handoff-pad-lift {from{transform:scale(1.08,.8)}to{transform:translateY(-7px);opacity:0}}
+.handoff-print-calibrating {cursor:crosshair}
+.handoff-crate {overflow:clip}

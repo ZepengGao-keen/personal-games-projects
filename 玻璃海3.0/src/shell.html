@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081b23">
+  <meta name="description" content="玻璃海，一片属于自己的海。">
+  <title>玻璃海 3.0 · 沧溟有灵 · 清欢</title>
+  
+
+  <!-- APP_STYLES -->
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#ocean" aria-label="玻璃海首页"><span class="brand-mark" data-icon="logo"></span><span>玻璃海<small>GLASS SEA</small></span></a>
+      <nav class="navigation" aria-label="主导航">
+        <a href="#ocean" data-route="ocean"><span data-icon="waves"></span>海域</a>
+        <a href="#fish" data-route="fish"><span data-icon="fish"></span>小鱼</a>
+        <a href="#rest" data-route="rest"><span data-icon="moon"></span>静海</a>
+        <a href="#journal" data-route="journal"><span data-icon="book"></span>潮汐日记</a>
+        <a href="#map" data-route="map"><span data-icon="compass"></span>海图</a>
+      </nav>
+      <div class="header-actions">
+        <button class="mode-switch" id="experience-switch" data-action="modeSwitch" hidden>进入栖海</button>
+        <button class="icon-button" data-action="sound" aria-label="环境声音" title="环境声音"><span data-icon="volume"></span></button>
+        <button class="icon-button" data-action="settings" aria-label="设置" title="设置"><span data-icon="settings"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section id="ocean" aria-label="海域">
+      <div class="hero" id="hero" data-scene="dawn">
+        <div class="ocean-image"></div>
+        <iframe id="scene-frame" title="玻璃海 2.0 实时潜航" sandbox="allow-scripts" hidden></iframe>
+        <div class="hero-shade"></div>
+        <details class="home-light"><summary title="更换入水光照"><span data-icon="sun"></span><span id="hero-scene">晴昼海域</span></summary>
+          <div class="scene-tabs" role="group" aria-label="入水光照">
+            <button data-action="scene" data-value="dawn">晴昼</button><button data-action="scene" data-value="dusk">黄昏</button><button data-action="scene" data-value="night">夜潜</button><button data-action="scene" data-value="rain">雨雾</button>
+          </div></details>
+        <div class="hero-copy"><div class="location">海域漫游 &nbsp;/&nbsp; OCEAN EXPLORER</div>
+          <h1>一片属于<br><em>自己的海。</em></h1>
+          <p>今天可以慢一点。来看看海，听听鱼的故事，<br>或者只是安静地待一会儿。</p>
+          <div class="actions"><button class="primary" id="enter-dive" data-action="dive"><span data-icon="compass"></span>进入 3D 海域<span data-icon="arrow"></span></button>
+            <a href="#sanctuary" class="ghost"><span data-icon="moon"></span>去栖海</a>
+            <a href="#journey" class="ghost"><span data-icon="book"></span>山海寻光记</a></div>
+          <div class="home-context" id="home-context" hidden></div></div>
+        <div class="launch-row" role="group" aria-label="直接进入潜点"><div class="launch-label"><b>选择潜点</b><small>DIVE SITES</small></div><button class="launch" data-action="enterSite" data-value="0"><span class="station-thumb" aria-hidden="true" style="background-image:var(--station-0)"></span><span class="words"><strong>珊瑚花园</strong><small>CORAL GARDEN</small></span><span data-icon="arrow"></span></button><button class="launch" data-action="enterSite" data-value="1"><span class="station-thumb" aria-hidden="true" style="background-image:var(--station-1)"></span><span class="words"><strong>沉船遗迹</strong><small>SHIPWRECK</small></span><span data-icon="arrow"></span></button><button class="launch" data-action="enterSite" data-value="2"><span class="station-thumb" aria-hidden="true" style="background-image:var(--station-2)"></span><span class="words"><strong>荧光深境</strong><small>NIGHT DRIFT</small></span><span data-icon="arrow"></span></button></div>
+        <div class="stagebar"><button data-action="dive" id="exit-dive"><span class="back-arrow"><span data-icon="arrow"></span></span>返回海面</button>
+          <div><button data-action="discover"><span data-icon="fish"></span>海底发现</button><button data-action="journeyLink" id="journey-link" hidden>初澜湾</button><button id="quiet-view" data-action="quiet" aria-pressed="false" hidden>沉浸视图</button></div></div>
+        <div class="stage-loading" id="stage-loading" hidden><p>正在载入海域</p><progress max="100" value="0" aria-label="3D 海域载入进度"></progress><span id="stage-percent">0%</span></div>
+        <div class="still-panel" role="status"><h2 id="still-title"></h2><p id="still-message"></p><div class="actions"><button id="retry-scene" class="ghost" data-action="retryScene">重新加载</button><button id="change-motion" class="ghost" data-action="settings">海域设置</button></div></div>
+      </div>
+      <section class="landing-section">
+        <div class="section-title"><div><p class="eyebrow">AT YOUR OWN PACE</p><h2>今天，想去哪里？</h2></div><button class="text-button" data-action="letter"><span data-icon="mail"></span>今日来信</button></div>
+        <div class="paths" id="paths"></div>
+      </section>
+    </section>
+    <section id="subpage" hidden></section>
+    <footer class="footer"><span>玻璃海 · GLASS SEA</span><button class="text-button" data-action="support">获得支持</button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+  <p class="save-notice" id="save-notice" role="status" hidden></p>
+  <div id="toast" role="status" aria-live="polite"></div>
+<!-- APP_SCRIPTS -->
+</body>
+</html>

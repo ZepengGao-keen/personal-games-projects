@@ -1,0 +1,27 @@
+.stage-goal {position:relative;z-index:2;margin:4px 0 10px;padding:6px 10px;border-left:2px solid #c6a56b;background:#162a21;color:#f0ddb5;font-size:clamp(.8rem,1.5vw,.97rem);line-height:1.45}
+.stage-goal p {margin:0}
+.stage-goal strong {color:#f2ce8c}
+.stage-goal .stage-hint {margin-top:4px;color:#ffd892}
+.stage-guide-first {outline:2px solid #f4ce89;outline-offset:-2px;animation:stage-guide-glow 1.7s ease-out forwards}
+@keyframes stage-guide-glow {0%,35%{outline-color:#f4ce89}100%{outline-color:transparent}}
+@media(prefers-reduced-motion:reduce){.stage-guide-first {animation:none;outline-color:#a68650}}
+.archive-fields[hidden] {display:none}
+.archive-trace-fixed {pointer-events:none}
+.cut-first-guide,.guide-sample {pointer-events:none}
+.cut-first-guide .guide-waste {fill:#472c28;opacity:.26}
+.cut-first-guide .guide-hatch {stroke:#6b413b;stroke-width:.45;opacity:.45}
+.cut-first-guide .guide-lane {fill:#f7dc90;opacity:.29}
+.cut-first-guide .guide-crack {stroke:#bd655d;stroke-width:.85;fill:none}
+.guide-ghost {fill:none;stroke:#fff0c2;stroke-width:.65;stroke-dasharray:1.8 1.45;opacity:.8}
+.guide-end {fill:none;stroke:#ffefb7;stroke-width:.75;filter:drop-shadow(0 0 .6px #503619)}
+.cut-ghost-used .guide-sample {display:none}
+.archive-trace.stage-guide-first {outline:none}
+.archive-trace.stage-guide-first:not(.archive-trace-fixed) .archive-trace-paper {
+  animation:archive-trace-flash .9s ease-out 1;
+}
+@keyframes archive-trace-flash {
+  30% {stroke:#fff1b2;stroke-width:1.15;fill-opacity:.8}
+}
+@media(prefers-reduced-motion:reduce) {
+  .archive-trace.stage-guide-first .archive-trace-paper {animation:none}
+}

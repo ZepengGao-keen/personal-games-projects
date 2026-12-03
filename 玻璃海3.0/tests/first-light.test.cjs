@@ -1,0 +1,146 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+for(const file of ['content','save','engine','home','travel'])require('../src/game/'+file+'.js');
+const {ContentRegistry,stageContent,SaveManager,GameState,HomeEngine,TravelEngine,SAVE_KEY}=GlassSea;
+const registry=new ContentRegistry(stageContent);
+function create(initial={}){
+  const storage=new Map(Object.entries(initial));
+  const backing={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+  let now=1000;
+  const open=()=>{
+    const save=new SaveManager(backing,registry,{clock:()=>now});
+    const game=new GameState(save,registry);
+    return {save,game,home:new HomeEngine(game),travel:new TravelEngine(game)};
+  };
+  return {storage,backing,open,setTime:t=>{now=t}};
+}
+function finish(game,choice='listen'){
+  game.enterRegion('chulan'); game.startStory('first-tide');
+  game.advance('first-tide','shore','continue');
+  game.discover('shoal'); game.advance('first-tide','watch','continue');
+  game.discover('ripple-shell'); game.advance('first-tide','shell','continue');
+  game.advance('first-tide','reply',choice);
+  const end=game.story('first-tide').node;
+  assert.equal(game.advance('first-tide',end,'continue').ok,true);
+}
+test('stage-one and v3 backups migrate with completed and unfinished scenes intact',()=>{
+  const source=create(); const old=source.open();
+  finish(old.game,'sketch');
+  const initial=JSON.parse(source.storage.get(SAVE_KEY));
+  delete initial.game.home;delete initial.game.travels;delete initial.game.onboarding;
+  initial.version=3;
+  const sample=create({[SAVE_KEY]:JSON.stringify(initial)});
+  const upgraded=sample.open();
+  assert.equal(upgraded.game.snapshot().home.layout.length,0);
+  assert.equal(upgraded.home.unlocked(),true);
+  assert.deepEqual(upgraded.game.story('first-tide'),initial.game.stories['first-tide']);
+  assert.equal(upgraded.home.place('stone-lamp',{x:1,y:1}).ok,true);
+  assert.equal(JSON.parse(sample.storage.get(SAVE_KEY)).version,4);
+  const portable=create().open();
+  assert.equal(portable.save.importBackup({format:'glass-sea',version:3,kind:'game',game:initial.game}).ok,true);
+  assert.equal(portable.travel.unlocked(),true);
+  assert.equal(portable.game.snapshot().inventory['stone-lamp'].quantity,1);
+  const interrupted=create().open();
+  interrupted.game.enterRegion('chulan');
+  interrupted.game.startStory('first-tide');
+  interrupted.game.advance('first-tide','shore','continue');
+  const older=interrupted.save.exportBackup('game');
+  older.version=3;
+  for(const key of ['home','travels','onboarding'])delete older.game[key];
+  assert.equal(portable.save.importBackup(older).ok,true);
+  assert.equal(portable.game.story('first-tide').node,'watch');
+  assert.equal(portable.home.unlocked(),false);
+});
+test('home ownership and bounds survive refresh, move, turn, removal and undo',()=>{
+  const app=create();let {game,home}=app.open();
+  assert.equal(home.place('stone-lamp',{x:0,y:0}).ok,false);
+  finish(game);
+  assert.equal(home.place('stone-lamp',{x:6,y:0}).ok,false);
+  assert.equal(home.place('stone-lamp',{x:1,y:1}).ok,true);
+  assert.equal(home.place('stone-lamp',{x:2,y:1}).ok,false);
+  const id=game.snapshot().home.layout[0].instanceId;
+  assert.equal(home.place('ripple-shell',{x:1,y:1}).ok,false);
+  assert.equal(home.place('ripple-shell',{x:2,y:1}).ok,true);
+  assert.equal(home.move(id,{x:2,y:1}).ok,false);
+  assert.equal(home.move(id,{x:3,y:0}).ok,true);
+  assert.equal(home.rotate(id).ok,true);
+  ({game,home}=app.open());
+  assert.equal(game.snapshot().home.layout[0].rotation,90);
+  assert.equal(home.undo().ok,true);
+  assert.equal(game.snapshot().home.layout[0].rotation,0);
+  assert.equal(home.remove(id).ok,true);
+  assert.equal(home.available('stone-lamp'),1);
+  assert.equal(home.undo().ok,true);
+  assert.equal(home.available('stone-lamp'),0);
+  assert.equal(game.snapshot().inventory['stone-lamp'].quantity,1);
+});
+test('free exploration shortcut preserves story and rewards the lamp only once',()=>{
+  const {game,home}=create().open();
+  game.enterRegion('chulan');
+  assert.equal(game.skipIntro().ok,true);
+  assert.equal(home.unlocked(),true);
+  assert.equal(game.story('first-tide'),undefined);
+  assert.equal(game.snapshot().collection['first-light'],undefined);
+  finish(game);
+  assert.equal(game.snapshot().inventory['stone-lamp'].quantity,1);
+});
+test('travel choice persists, first voyage is immediate and souvenirs are claimed once',()=>{
+  const app=create();let {game,travel}=app.open();
+  const choice={destinationId:'reef-mouth',supplyId:'blank-note',mode:'timed'};
+  assert.equal(travel.start(choice).ok,false);
+  finish(game);
+  assert.equal(travel.start(choice).ok,true);
+  assert.equal(travel.start(choice).ok,false);
+  ({game,travel}=app.open());
+  const trip=Object.values(game.snapshot().travels)[0];
+  assert.equal(trip.returnsAt,trip.departedAt);
+  assert.equal(trip.supplyId,'blank-note');
+  assert.equal(travel.claim(trip.id).ok,false);
+  assert.equal(travel.read(trip.id).ok,true);
+  assert.equal(travel.claim(trip.id).ok,true);
+  assert.equal(travel.claim(trip.id).changed,false);
+  assert.equal(game.snapshot().inventory['celadon-cup'].quantity,1);
+  assert.equal(game.snapshot().inventory['celadon-cup'].sources[0],'travels/'+trip.id);
+  assert.equal(travel.start({destinationId:'reef-mouth',supplyId:'shell-token',mode:'instant'}).ok,true);
+  const second=Object.values(game.snapshot().travels)[1];
+  assert.notEqual(second.letterId,trip.letterId);
+  assert.equal(travel.read(second.id).ok,true);
+  assert.equal(travel.claim(second.id).ok,true);
+  assert.equal(game.snapshot().inventory['celadon-cup'].quantity,1);
+  assert.equal(game.snapshot().collection['reef-postcard'].source,'travels/'+trip.id);
+
+});
+test('timed voyage settles by injected clock across refresh without duplicate rewards',()=>{
+  const app=create();let {game,travel}=app.open();
+  finish(game);
+  travel.start({destinationId:'reef-mouth',supplyId:'blank-note',mode:'instant'});
+  const first=Object.values(game.snapshot().travels)[0];
+  travel.read(first.id);travel.claim(first.id);
+  travel.start({destinationId:'sand-channel',supplyId:'shell-token',mode:'timed'});
+  const timed=Object.values(game.snapshot().travels)[1];
+  assert.equal(timed.state,'sailing');
+  app.setTime(timed.returnsAt-1);({game,travel}=app.open());
+  assert.equal(travel.settle().changed,false);
+  assert.equal(travel.read(timed.id).ok,false);
+  app.setTime(timed.returnsAt);
+  assert.equal(travel.settle().ok,true);
+  assert.equal(travel.read(timed.id).ok,true);
+  assert.equal(travel.claim(timed.id).ok,true);
+  assert.equal(game.snapshot().inventory['tide-ribbon'].quantity,1);
+  assert.equal(travel.settle().changed,false);
+});
+test('forged overlap or travel reward state are rejected without modifying existing records',()=>{
+  const {game,save,home,travel}=create().open();finish(game);
+  home.place('stone-lamp',{x:1,y:1});
+  travel.start({destinationId:'reef-mouth',supplyId:'blank-note',mode:'instant'});
+  const backup=save.exportBackup('game');
+  const overlap=structuredClone(backup);
+  overlap.game.home.layout.push({instanceId:'placement-2',itemId:'ripple-shell',x:1,y:1,rotation:0});
+  overlap.game.home.sequence=2;
+  assert.equal(save.importBackup(overlap).ok,false);
+  const wrong=structuredClone(backup);
+  wrong.game.travels['voyage-1'].letterId='channel-shell';
+  assert.equal(save.importBackup(wrong).ok,false);
+  assert.deepEqual(save.exportBackup('game').game,backup.game);
+});
+

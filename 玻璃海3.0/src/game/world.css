@@ -1,0 +1,33 @@
+/* 舆图和图卷共用海域调色，轮廓线只作为幻想水域的示意。 */
+.atlas-board{min-height:380px;isolation:isolate;position:relative;border:1px solid #8db8a95e;border-radius:16px;overflow:hidden;
+ background:radial-gradient(ellipse at 66% 66%,#84c4ab44,transparent 53%),linear-gradient(156deg,#27575b,#173e52 44%,#122d42)}
+.atlas-board::before,.world-wave{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-radial-gradient(ellipse at 32% 37%,transparent 0 11px,#bdddba30 12px,transparent 13px 26px),
+ repeating-radial-gradient(ellipse at 78% 75%,transparent 0 14px,#aaddcc2b 15px,transparent 16px 22px)}
+.atlas-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:#0b2c36f2;
+ color:#e7efdf;border:1px solid #a8c3ad99;border-radius:36px;white-space:nowrap;padding:11px 13px;box-shadow:0 2px 14px #081e25b0}
+.atlas-pin:hover,.atlas-pin:focus-visible{z-index:2;background:#356065}
+.atlas-cards,.scroll-atlas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.atlas-card h2,.scroll-page h2{font:500 23px var(--serif)}
+.atlas-card button,.scroll-page button{margin-top:12px}
+.scroll-page{background:linear-gradient(148deg,#1e4142,#142f39);min-height:190px}
+.scroll-found{background:linear-gradient(152deg,#3b5647,#1c3d40);border-color:#a9bf9090}
+.world-chart{background:var(--water)}
+.world-chart::before{background:radial-gradient(ellipse at 82% 67%,#a7d1ad49,transparent 62%),linear-gradient(145deg,#122c3f 10%,transparent 72%);opacity:.86}
+.world-chart::after{background:none}
+.world-finds{margin-top:16px}
+.world-tokens{display:flex;gap:3px;flex-wrap:wrap;margin:9px 0}
+.world-tokens span{background:#355b58;color:#ecf1d9;border-radius:4px;padding:4px 6px;font-size:12px}
+@media(max-width:780px){.atlas-cards,.scroll-atlas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.atlas-board{min-height:310px}.atlas-pin{padding:9px 7px;font-size:11px}.atlas-cards,.scroll-atlas{grid-template-columns:1fr}.sea-nav{gap:3px}}
+
+
+.garden-prop.paper::before{inset:21% 13%;background:repeating-linear-gradient(0deg,#d6c99b 0 5px,#7c8a63 6px 7px);border-radius:4px;transform:skewY(9deg)}
+.garden-prop.print::before,.garden-prop.stone::before{inset:22% 15%;background:linear-gradient(135deg,#a7b4a1,#526c68);border-radius:41% 58% 37% 31%}
+.garden-prop.boat::before{inset:11% 12% 9%;background:linear-gradient(#ddd6b2 0 53%,#a87b51 54%);clip-path:polygon(53% 0,88% 57%,56% 57%,61% 67%,100% 66%,77% 91%,25% 94%,2% 65%,48% 66%,46% 58%,10% 58%)}
+.garden-prop.rope::before{inset:23% 18%;border:6px double #c1bb8c;border-radius:45%;transform:rotate(25deg)}
+.garden-prop.pearls::before{inset:22% 18%;background:radial-gradient(circle at 28% 28%,#ead1df 0 21%,transparent 23%),radial-gradient(circle at 70% 56%,#badee7 0 24%,transparent 26%),radial-gradient(circle at 38% 80%,#f5dfa9 0 17%,transparent 19%)}
+.garden-prop.bell::before{inset:12% 29%;background:linear-gradient(120deg,#bcad72,#636f53);clip-path:polygon(43% 0,56% 0,70% 21%,70% 68%,100% 91%,0 91%,27% 67%,29% 22%)}
+.garden-prop.stars::before{inset:17% 13%;border-radius:5px;background:radial-gradient(circle at 35% 30%,#fcdba2 0 5%,transparent 8%),radial-gradient(circle at 64% 55%,#d1ddde 0 6%,transparent 9%),#41637b}
+.garden-prop.board::before,.garden-prop.qin::before{inset:21% 13%;background:repeating-linear-gradient(0deg,#bc925f 0 4px,#725c49 5px);border:2px solid #573e34;border-radius:4px}
+.garden-prop.qin::before{inset:27% 6%;border-radius:45% 15% 25% 42%}

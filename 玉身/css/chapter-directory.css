@@ -1,0 +1,7 @@
+.chapter-directory-list {display:grid;gap:6px;margin:0 0 10px}
+.chapter-directory-list button {width:100%;text-align:start}
+@media(max-width:440px){
+  .cut-top:has(#chapter-directory) strong {grid-column:span 2}
+  .cut-top #chapter-directory {grid-column:4;grid-row:1}
+  .mountain-hud #chapter-directory,.guide-hud #chapter-directory {padding-inline:5px}
+}

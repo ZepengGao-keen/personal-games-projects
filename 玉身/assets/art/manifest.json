@@ -1,0 +1,625 @@
+{
+  "version": 1,
+  "style": "cinematic painterly realism, muted jade-green and amber, rain-soaked night, chiaroscuro, 35mm film grain, no text",
+  "generatedBy": "OpenAI ImageGen",
+  "generatedAt": "2026-11-29",
+  "disclosure": "本作的场景、人物、毛料参考图和布纸纹理由 OpenAI ImageGen 辅助生成，并经筛选、裁切与压缩后使用。",
+  "assets": [
+    {
+      "id": "home-keyart",
+      "file": "home-keyart.jpg",
+      "size": "1600x900",
+      "type": "keyart",
+      "usage": [
+        "home"
+      ],
+      "status": "adopted",
+      "bytes": 136734,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "16:9 cinematic still life, uncut jadeite boulder and polished carved oval jade pendant on dark green indigo cloth, both objects on right middle half. Leave large clean dark negative space on left for later game title. No hands or people. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+      "selectedFile": "home-keyart.jpg",
+      "candidates": [
+        {
+          "prompt": "16:9 cinematic still life, uncut jadeite boulder and polished carved oval jade pendant on dark green indigo cloth, both objects on right middle half. Leave large clean dark negative space on left for later game title. No hands or people. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-9d93db4a-681e-4dda-b730-4e19877b2843.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        },
+        {
+          "prompt": "16:9 cinematic still life, uncut jadeite boulder and polished carved oval jade pendant on dark green indigo cloth, both objects on right middle half. Leave large clean dark negative space on left for later game title. No hands or people. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-046df707-9c65-498f-8f5c-8a21484e7f5f.png",
+          "selected": true,
+          "review": "器物集中在右侧，左侧文字区留白完整。"
+        }
+      ]
+    },
+    {
+      "id": "bg-market-wide",
+      "file": "bg-market-wide.jpg",
+      "size": "1600x900",
+      "type": "background",
+      "usage": [
+        "act1-approach"
+      ],
+      "status": "adopted",
+      "bytes": 334117,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Wide 16:9 establishing shot of a rainy night jade rough-stone market on the Yunnan–Myanmar border, tarpaulin stalls, warm tungsten bulbs, wet muddy reflective ground, wooden tables and sacks, dark distant mountains, fine rain and haze. Quiet foreground without people. Cinematic painterly realism, muted jade green and amber, cool green rim light, analog 35 mm grain, shallow atmospheric depth. No text, letters, Chinese characters, logos, watermark, signature, hands, deformation, cartoon, anime, oversaturation, plastic skin, modern city or neon signs.",
+      "selectedFile": "bg-market-wide.jpg",
+      "candidates": [
+        {
+          "prompt": "Wide 16:9 establishing shot of a rainy night jade rough-stone market on the Yunnan–Myanmar border, tarpaulin stalls, warm tungsten bulbs, wet muddy reflective ground, wooden tables and sacks, dark distant mountains, fine rain and haze. Quiet foreground without people. Cinematic painterly realism, muted jade green and amber, cool green rim light, analog 35 mm grain, shallow atmospheric depth. No text, letters, Chinese characters, logos, watermark, signature, hands, deformation, cartoon, anime, oversaturation, plastic skin, modern city or neon signs.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-a3fca4d4-617b-4246-bea7-2baf8616aee2.png",
+          "selected": true,
+          "review": "远山、冷雨和暖灯层次清楚，前景留有摊位空间。"
+        },
+        {
+          "prompt": "16:9 wide establishing shot, Yunnan–Myanmar border rainy jade rough-stone night market, canopy over timber tables, old baskets and sacks, tungsten lights across a reflective muddy path, distant dark mountains, no people in foreground. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-679bd817-84c4-47ad-9694-4d8d38b62c12.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        }
+      ]
+    },
+    {
+      "id": "bg-stall-near",
+      "file": "bg-stall-near.jpg",
+      "size": "1600x900",
+      "type": "background",
+      "usage": [
+        "act1-table"
+      ],
+      "status": "adopted",
+      "bytes": 211217,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "16:9 close rainy night jade stall, wooden table and dark indigo cloth, three rough jadeite boulders in shadow, enamel cup, magnifier, black flashlight, unmarked receipt and red seal, hanging amber bulb, no people. Avoid oversized foreground props. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+      "selectedFile": "bg-stall-near.jpg",
+      "candidates": [
+        {
+          "prompt": "16:9 close rainy night jade stall, wooden table and dark indigo cloth, three rough jadeite boulders in shadow, enamel cup, magnifier, black flashlight, unmarked receipt and red seal, hanging amber bulb, no people. Avoid oversized foreground props. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-e4e3f4c9-185a-4f98-9e71-a351608af4b2.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        },
+        {
+          "prompt": "16:9 close rainy night jade stall, wooden table and dark indigo cloth, three rough jadeite boulders in shadow, enamel cup, magnifier, black flashlight, unmarked receipt and red seal, hanging amber bulb, no people. Avoid oversized foreground props. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-d470c47c-15b4-4551-8a4e-b264349c3989.png",
+          "selected": true,
+          "review": "灯下桌面和工坊道具层次清楚。"
+        }
+      ]
+    },
+    {
+      "id": "char-seller",
+      "file": "char-seller.png",
+      "size": "576x768",
+      "type": "portrait",
+      "usage": [
+        "act1"
+      ],
+      "status": "archived",
+      "bytes": 298734,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "3:4 vertical chest-up three-quarter portrait of a fictional middle-aged jade seller, weathered face, greying hair, pushed-up miner headlamp, green jacket, seated behind wooden stall, rainy bokeh, wary quiet expression, hands outside frame. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+      "selectedFile": "char-seller.png",
+      "candidates": [
+        {
+          "prompt": "3:4 vertical chest-up three-quarter portrait of a fictional middle-aged jade seller, weathered face, greying hair, pushed-up miner headlamp, green jacket, seated behind wooden stall, rainy bokeh, wary quiet expression, hands outside frame. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-19718683-ec99-4195-b201-9745ac9534cf.png",
+          "selected": true,
+          "review": "角色轮廓清楚，灯帽与夜市光向一致。"
+        },
+        {
+          "prompt": "3:4 vertical chest-up three-quarter portrait of a fictional middle-aged jade seller, weathered face, greying hair, pushed-up miner headlamp, green jacket, seated behind wooden stall, rainy bokeh, wary quiet expression, hands outside frame. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-50a822f4-0088-4f44-b12d-268817b59d8b.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        }
+      ]
+    },
+    {
+      "id": "char-rival",
+      "file": "char-rival.png",
+      "size": "576x768",
+      "type": "portrait",
+      "usage": [
+        "act1"
+      ],
+      "status": "archived",
+      "bytes": 328597,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "3:4 vertical chest-up portrait of a fictional adult young woman jade trader under black umbrella, looking sideways to stall. Dark rain jacket, plain phone low partly cropped, fingers out of frame, cool green rim and warm night market bokeh. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+      "selectedFile": "char-rival.png",
+      "candidates": [
+        {
+          "prompt": "3:4 vertical chest-up portrait of a fictional adult young woman jade trader under black umbrella, looking sideways to stall. Dark rain jacket, plain phone low partly cropped, fingers out of frame, cool green rim and warm night market bokeh. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-49db7816-9533-4e92-8be2-bf3758e6b447.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        },
+        {
+          "prompt": "3:4 vertical chest-up portrait of a fictional adult young woman jade trader under black umbrella, looking sideways to stall. Dark rain jacket, plain phone low partly cropped, fingers out of frame, cool green rim and warm night market bokeh. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-fa2544a2-105c-41ea-8f47-01086d0e375e.png",
+          "selected": true,
+          "review": "伞与侧望动作清楚，手部不抢画面。"
+        }
+      ]
+    },
+    {
+      "id": "stone-a",
+      "file": "stone-a.jpg",
+      "size": "880x880",
+      "type": "stone",
+      "usage": [
+        "act1"
+      ],
+      "status": "adopted",
+      "bytes": 122978,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Square macro still life of a single irregular black-grey jadeite rough boulder centered on dark indigo cloth, weathered coarse crust, faint green shade and one fine hairline surface crack, daylight absent, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+      "selectedFile": "stone-a.jpg",
+      "candidates": [
+        {
+          "prompt": "Square macro still life of a single irregular black-grey jadeite rough boulder centered on dark indigo cloth, weathered coarse crust, faint green shade and one fine hairline surface crack, daylight absent, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-70cc71b0-3991-49ff-887a-59f00cbe6562.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        },
+        {
+          "prompt": "Square macro still life of a single irregular black-grey jadeite rough boulder centered on dark indigo cloth, weathered coarse crust, faint green shade and one fine hairline surface crack, daylight absent, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-b8f760c6-5a85-4b36-a155-1db7b1408e34.png",
+          "selected": true,
+          "review": "黑灰皮壳和细裂容易辨认。"
+        }
+      ]
+    },
+    {
+      "id": "stone-b",
+      "file": "stone-b.jpg",
+      "size": "880x880",
+      "type": "stone",
+      "usage": [
+        "act1"
+      ],
+      "status": "adopted",
+      "bytes": 156845,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Square macro still life of a single yellow-brown angular jadeite rough centered on dark indigo cloth, coarse sandy granular dry crust with natural dark irregular patches and little green, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+      "selectedFile": "stone-b.jpg",
+      "candidates": [
+        {
+          "prompt": "Square macro still life of a single yellow-brown angular jadeite rough centered on dark indigo cloth, coarse sandy granular dry crust with natural dark irregular patches and little green, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-6a60d6d7-5c4f-4c0d-90a1-4495bf446627.png",
+          "selected": true,
+          "review": "黄砂皮颗粒和暗斑区分明显。"
+        },
+        {
+          "prompt": "Square macro still life of a single yellow-brown angular jadeite rough centered on dark indigo cloth, coarse sandy granular dry crust with natural dark irregular patches and little green, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-c929389a-0cce-49f9-8790-6bccbeba12ed.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        }
+      ]
+    },
+    {
+      "id": "stone-c",
+      "file": "stone-c.jpg",
+      "size": "880x880",
+      "type": "stone",
+      "usage": [
+        "act1"
+      ],
+      "status": "adopted",
+      "bytes": 112479,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Square macro still life of one pale grey-white rounded water-worn jadeite boulder centered on dark indigo cloth, thin skin, one small polished window revealing vivid muted emerald jade with subtle white cotton inclusions, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+      "selectedFile": "stone-c.jpg",
+      "candidates": [
+        {
+          "prompt": "Square macro still life of one pale grey-white rounded water-worn jadeite boulder centered on dark indigo cloth, thin skin, one small polished window revealing vivid muted emerald jade with subtle white cotton inclusions, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-f9349d90-b9a6-4f54-a724-a4964a66a313.png",
+          "selected": true,
+          "review": "灰白薄皮与局部开窗清楚，适合开窗后展示。"
+        },
+        {
+          "prompt": "Square macro still life of one pale grey-white rounded water-worn jadeite boulder centered on dark indigo cloth, thin skin, one small polished window revealing vivid muted emerald jade with subtle white cotton inclusions, no people or hands. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon. Alternate composition with gently softened highlights and a darker background.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-bca45dd9-9b7b-4358-a345-a72be86d1bcf.png",
+          "selected": false,
+          "review": "对比后采用另一构图，优先考虑游戏画面中的光向、裁切和辨识度。"
+        }
+      ]
+    },
+    {
+      "id": "tex-cloth",
+      "file": "tex-cloth.jpg",
+      "size": "800x800",
+      "type": "texture",
+      "usage": [
+        "act1"
+      ],
+      "status": "adopted",
+      "bytes": 157444,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Square directly overhead flat scan of dark indigo handwoven cloth, even brightness, subtle weave and a few faint wet stains, no objects, texture fills entire frame. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+      "selectedFile": "tex-cloth.jpg",
+      "candidates": [
+        {
+          "prompt": "Square directly overhead flat scan of dark indigo handwoven cloth, even brightness, subtle weave and a few faint wet stains, no objects, texture fills entire frame. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-018a9854-ff9c-49b8-b9e7-f3eb8f59ae37.png",
+          "selected": true,
+          "review": "深靛色、织纹均匀，适合作低对比背景。"
+        }
+      ]
+    },
+    {
+      "id": "tex-paper",
+      "file": "tex-paper.jpg",
+      "size": "800x800",
+      "type": "texture",
+      "usage": [
+        "notebook"
+      ],
+      "status": "adopted",
+      "bytes": 138564,
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Square directly overhead flat scan of aged handmade warm beige blank paper, fibers and subtle creases, soft even light, unobstructed paper fills entire frame, no ink marks. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+      "selectedFile": "tex-paper.jpg",
+      "candidates": [
+        {
+          "prompt": "Square directly overhead flat scan of aged handmade warm beige blank paper, fibers and subtle creases, soft even light, unobstructed paper fills entire frame, no ink marks. Cinematic painterly realism with realistic anatomy, warm amber tungsten key from upper left and cool muted jade-green rim light, low saturation, subtle 35mm grain. Exclude all text, letters, Chinese glyphs, watermark, logo, signature, extra fingers, malformed hands, cartoon, anime, flat illustration, low resolution, oversaturation, plastic skin, modern cities and neon.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "source": "exec-5399e499-a4f8-4657-bee6-7ec76f3264e3.png",
+          "selected": true,
+          "review": "底色均匀，纸纤维不会干扰笔记文字。"
+        }
+      ]
+    },
+    {
+      "id": "char-miner-photo",
+      "file": "char-miner-photo.jpg",
+      "size": "1024x1024",
+      "type": "photo",
+      "usage": [
+        "act1"
+      ],
+      "status": "optional-skipped"
+    },
+    {
+      "id": "bg-workshop",
+      "file": "bg-workshop.jpg",
+      "size": "2560x1440",
+      "type": "background",
+      "usage": [
+        "act2"
+      ],
+      "status": "optional-skipped"
+    },
+    {
+      "id": "bg-carving",
+      "file": "bg-carving.jpg",
+      "size": "2560x1440",
+      "type": "background",
+      "usage": [
+        "act3"
+      ],
+      "status": "optional-skipped"
+    },
+    {
+      "id": "bg-stall-empty",
+      "file": "bg-stall-empty.jpg",
+      "size": "1600x900",
+      "type": "background",
+      "usage": [
+        "act1-table",
+        "act1-inspect"
+      ],
+      "status": "adopted",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Edit reference: cinematic 16:9 same rainy jade stall, same upper-left tungsten lamp, aged wood and dark indigo cloth. Remove ALL stones and make center completely clear flat dark cloth where game stones will later be composited. Put small enamel cup, brass magnifier, flashlight, blank receipt and small red seal only off to the sides. Rain beyond canopy. No people, stones, text, marks, logos or watermark.",
+      "reference": "bg-stall-near.jpg",
+      "selectedFile": "bg-stall-empty.jpg",
+      "bytes": 203053,
+      "candidates": [
+        {
+          "source": "exec-a620e7d6-9a05-4e86-a3e8-742d3fde842f.png",
+          "prompt": "Edit reference: cinematic 16:9 same rainy jade stall, same upper-left tungsten lamp, aged wood and dark indigo cloth. Remove ALL stones and make center completely clear flat dark cloth where game stones will later be composited. Put small enamel cup, brass magnifier, flashlight, blank receipt and small red seal only off to the sides. Rain beyond canopy. No people, stones, text, marks, logos or watermark.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "selected": true
+        }
+      ]
+    },
+    {
+      "id": "stone-c-closed",
+      "file": "stone-c-closed.jpg",
+      "size": "880x880",
+      "type": "stone",
+      "usage": [
+        "act1-table",
+        "act1-inspect"
+      ],
+      "status": "adopted",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "prompt": "Edit the square reference with exact same stone silhouette, size, position, dark indigo cloth, and amber upper-left lighting. Replace ONLY the polished green window with continuous opaque pale grey-white water-worn stone crust matching its immediate surroundings. Entire stone is uncut and closed, no green window or green surface patch. No hands, people, lettering, watermark or logo.",
+      "reference": "stone-c.jpg",
+      "selectedFile": "stone-c-closed.jpg",
+      "bytes": 113536,
+      "candidates": [
+        {
+          "source": "exec-cb543736-5660-4661-bb09-c801fb9b8400.png",
+          "prompt": "Edit the square reference with exact same stone silhouette, size, position, dark indigo cloth, and amber upper-left lighting. Replace ONLY the polished green window with continuous opaque pale grey-white water-worn stone crust matching its immediate surroundings. Entire stone is uncut and closed, no green window or green surface patch. No hands, people, lettering, watermark or logo.",
+          "tool": "OpenAI ImageGen",
+          "date": "2026-11-29",
+          "selected": true
+        }
+      ]
+    },
+    {
+      "id": "char-npc-shared",
+      "file": "char-npc-shared.jpg",
+      "type": "portrait",
+      "status": "adopted",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-29",
+      "reference": "用户提供的三张截图",
+      "usage": [
+        "货主",
+        "后续NPC共用"
+      ],
+      "bytes": 112235
+    },
+    {
+      "id": "prologue-mountain",
+      "file": "prologue-mountain.jpg",
+      "size": "1600x900",
+      "status": "adopted",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-30",
+      "prompt": "16:9 pre-dawn misty mountain ridge on the Yunnan–Myanmar border, narrow wet miners' trail foreground, distant camp lights, cold blue-green fog and a warm lantern. Cinematic painterly realism, subdued amber key and cool green rim light, muted palette, subtle 35mm grain. No people, text, watermark, or logo.",
+      "source": "exec-9777d2e7-3fbf-445f-aa84-8e105ec8dddb.png",
+      "bytes": 294113,
+      "usage": [
+        "prologue"
+      ]
+    },
+    {
+      "id": "site-slope",
+      "file": "site-slope.jpg",
+      "size": "1024x768",
+      "status": "adopted",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-30",
+      "prompt": "4:3 steep rocky mountain slope at dawn, exposed dark weathered jadeite outcrop, loose rocks, rope and pickaxe, thin mist. Cinematic painterly realism, subdued amber key and cool green rim light, muted palette, subtle 35mm grain. No people, text, watermark, or logo.",
+      "source": "exec-79287e5d-e6e7-4e65-9250-a7a07aa8d8cf.png",
+      "bytes": 158179,
+      "usage": [
+        "prologue"
+      ]
+    },
+    {
+      "id": "site-valley",
+      "file": "site-valley.jpg",
+      "size": "1024x768",
+      "status": "adopted",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-30",
+      "prompt": "4:3 shallow stream valley at dawn, rounded jade boulders in clear water, wet pebbles, thin mist between green hills. Cinematic painterly realism, subdued amber key and cool green rim light, muted palette, subtle 35mm grain. No people, text, watermark, or logo.",
+      "source": "exec-a3cec5fd-a49f-4753-8fbb-89de62279a3f.png",
+      "bytes": 177338,
+      "usage": [
+        "prologue"
+      ]
+    },
+    {
+      "id": "site-oldpit",
+      "file": "site-oldpit.jpg",
+      "size": "1024x768",
+      "status": "adopted",
+      "tool": "OpenAI ImageGen",
+      "date": "2026-11-30",
+      "prompt": "4:3 abandoned jade pit, timber supports, mossy rock walls, dark tunnel and rusty miner lamp, faint dawn at entrance. Cinematic painterly realism, subdued amber key and cool green rim light, muted palette, subtle 35mm grain. No people, text, watermark, or logo.",
+      "source": "exec-b1530f43-3b6b-4469-9a85-6db26261ca7b.png",
+      "bytes": 176163,
+      "usage": [
+        "prologue"
+      ]
+    }
+  ],
+  "b2Prologue": [
+    {
+      "id": "prologue-mountain",
+      "file": "b2/prologue-mountain.jpg",
+      "source": "exec-b26a2862-1e99-4afd-a0d4-e92301c7fbea.png",
+      "size": "1600x900",
+      "tool": "OpenAI ImageGen",
+      "prompt": "Wide 16:9 Chinese gongbi album leaf: a realistic contemporary mountain trail leading to a small distant mine shed before dawn, fog drifting across ridgelines, subtle amber lamp, rain-dark wood. All foreground stones are plain opaque slate and dull earth-brown weathered bedrock, no green rocks, no visible ore, no crystalline material, no translucent surfaces. Cool azurite reserved for distant fog. Fine brown ink lines, layered mineral colors on dark silk, restrained warm light, no people, no text, no logos, no watermark.",
+      "bytes": 270517,
+      "status": "adopted"
+    },
+    {
+      "id": "site-slope",
+      "file": "b2/site-slope.jpg",
+      "source": "exec-8b478791-3f3c-4196-b4a8-891689593ac3.png",
+      "size": "1024x768",
+      "tool": "OpenAI ImageGen",
+      "prompt": "4:3 contemporary geology field scene. Dawn steep mountainside, weathered grey brown host rock, dull fractured surfaces, rope and pickaxe off to the side. Unexcavated geology: every rock is dull, opaque, weathered ordinary rock. Absolutely no exposed jade, no green stone surfaces, no polished faces, no cut or translucent stone, no crystals or gemstone glow. Confine muted teal to fog and distant foliage. Meticulous fine-line Chinese gongbi heavy color on dark silk, dark brown iron-wire outlines, ochre and azurite mineral pigments, soft warm directional cinematic light, no photography, 3D, ancient costume, people, letters, logos or watermark.",
+      "bytes": 208376,
+      "status": "adopted"
+    },
+    {
+      "id": "site-valley",
+      "file": "b2/site-valley.jpg",
+      "source": "exec-3916e456-a4f7-4810-86e4-fa171eea0ea9.png",
+      "size": "1024x768",
+      "tool": "OpenAI ImageGen",
+      "prompt": "4:3 contemporary geology field scene. Dawn shallow stream with rounded ordinary dark gray opaque river cobbles, wet surface reflections only, cool mist above the water. Subtle rounded matte mineral skins, not gemstones. Unexcavated geology: every rock is dull, opaque, weathered ordinary rock. Absolutely no exposed jade, no green stone surfaces, no polished faces, no cut or translucent stone, no crystals or gemstone glow. Confine muted teal to fog and distant foliage. Meticulous fine-line Chinese gongbi heavy color on dark silk, dark brown iron-wire outlines, ochre and azurite mineral pigments, soft warm directional cinematic light, no photography, 3D, ancient costume, people, letters, logos or watermark.",
+      "bytes": 189452,
+      "status": "adopted"
+    },
+    {
+      "id": "site-oldpit",
+      "file": "b2/site-oldpit.jpg",
+      "source": "exec-e08a0e5c-0a94-4f77-889e-53f78c5096ad.png",
+      "size": "1024x768",
+      "tool": "OpenAI ImageGen",
+      "prompt": "4:3 contemporary geology field scene. Disused modern mine opening, old timber supports, dry fractured ochre and slate host rock, small amber lamp to one side; sparse moss only on wood away from rocks. Unexcavated geology: every rock is dull, opaque, weathered ordinary rock. Absolutely no exposed jade, no green stone surfaces, no polished faces, no cut or translucent stone, no crystals or gemstone glow. Confine muted teal to fog and distant foliage. Meticulous fine-line Chinese gongbi heavy color on dark silk, dark brown iron-wire outlines, ochre and azurite mineral pigments, soft warm directional cinematic light, no photography, 3D, ancient costume, people, letters, logos or watermark.",
+      "bytes": 211209,
+      "status": "adopted"
+    }
+  ],
+  "inspectionDetails": [
+    {
+      "file": "tool-magnifier.png",
+      "tool": "OpenAI ImageGen",
+      "source": "exec-e4fec599-355f-40d4-9ccd-ea7d66797a45.png",
+      "prompt": "Wide horizontal sprite sheet, transparent background. EXACTLY three separate isolated objects in three equal columns, generous separation and padding: LEFT antique brass rim handheld magnifying glass with dark wooden handle diagonal; CENTER black metal handheld LED flashlight with subdued brass rim; RIGHT small handheld modern jade grinding handpiece and stone burr attached. Each lying at a similar slight diagonal, seen from above. Fine painted outlines and layered muted colors, warm top-left light, dark blue-green shadows, contemporary game object sprites. No labels, border, platform, words, lettering, extra objects.",
+      "bytes": 53706
+    },
+    {
+      "file": "tool-light.png",
+      "tool": "OpenAI ImageGen",
+      "source": "exec-e4fec599-355f-40d4-9ccd-ea7d66797a45.png",
+      "prompt": "Wide horizontal sprite sheet, transparent background. EXACTLY three separate isolated objects in three equal columns, generous separation and padding: LEFT antique brass rim handheld magnifying glass with dark wooden handle diagonal; CENTER black metal handheld LED flashlight with subdued brass rim; RIGHT small handheld modern jade grinding handpiece and stone burr attached. Each lying at a similar slight diagonal, seen from above. Fine painted outlines and layered muted colors, warm top-left light, dark blue-green shadows, contemporary game object sprites. No labels, border, platform, words, lettering, extra objects.",
+      "bytes": 54358
+    },
+    {
+      "file": "tool-window.png",
+      "tool": "OpenAI ImageGen",
+      "source": "exec-e4fec599-355f-40d4-9ccd-ea7d66797a45.png",
+      "prompt": "Wide horizontal sprite sheet, transparent background. EXACTLY three separate isolated objects in three equal columns, generous separation and padding: LEFT antique brass rim handheld magnifying glass with dark wooden handle diagonal; CENTER black metal handheld LED flashlight with subdued brass rim; RIGHT small handheld modern jade grinding handpiece and stone burr attached. Each lying at a similar slight diagonal, seen from above. Fine painted outlines and layered muted colors, warm top-left light, dark blue-green shadows, contemporary game object sprites. No labels, border, platform, words, lettering, extra objects.",
+      "bytes": 46359
+    },
+    {
+      "file": "stone-c-traces.jpg",
+      "tool": "OpenAI ImageGen",
+      "source": "exec-7b290b35-c52a-4eac-b1d3-815778c5a66f.png",
+      "prompt": "Edit reference image of this same stone. Preserve EXACT stone silhouette, composition, position, color, upper-left lighting, crop and indigo cloth. Make only restrained natural geological edits within its face: a few minute muted moss-green specks left-middle, a subtle grey-green elongated winding mineral band near center, a very thin irregular dark hairline fracture near lower right with delicate taper and branching; hairline is in the stone, no red or white marks. Tiny pale cloudy mineral patch. Understated, blended, no exposed polished window, no annotations, no text. Retain exact square framing.",
+      "bytes": 105890
+    }
+  ],
+  "b2Act1": [
+    {
+      "file": "b2/bg-stall-empty.jpg",
+      "size": "1600x900",
+      "bytes": 427600,
+      "source": "exec-623584d2-ff2f-4b46-a27d-c8307c7c03da.png",
+      "tool": "OpenAI ImageGen",
+      "prompt": "16:9 wide low perspective view of rainy jade stall, old wooden table with dark woven silk, tea cup, brass loupe and dark flashlight near edges, blank receipt and small cinnabar seal. Clear empty tabletop center, no stones, no people. Visible delicate dark-brown iron-wire outlines, meticulous Chinese gongbi heavy-color painting, matte mineral pigments shell white ochre malachite azurite, dark woven silk, single warm light upper left, blue-green shadows. Contemporary, not photorealistic, not ink wash, not 3D. No letters, logos, signatures or watermark."
+    },
+    {
+      "file": "b2/stone-c-closed.jpg",
+      "size": "880x880",
+      "bytes": 190991,
+      "source": "exec-4872e3fb-5e09-41a6-aa68-612730704ee3.png",
+      "tool": "OpenAI ImageGen",
+      "prompt": "Square album detail of a single white salt-sand jadeite rough, solid opaque pale gray shell, wind-worn thin line texture, small subtle mineral freckles and fine dark edge hairline on lower right. Uncut opaque crust with no green exposed jade window. Center rock occupies 82% of width on deep indigo cloth. Visible delicate dark-brown iron-wire outlines, meticulous Chinese gongbi heavy-color painting, matte mineral pigments shell white ochre malachite azurite, dark woven silk, single warm light upper left, blue-green shadows. Contemporary, not photorealistic, not ink wash, not 3D. No letters, logos, signatures or watermark."
+    },
+    {
+      "file": "b2/stone-c.jpg",
+      "size": "880x880",
+      "bytes": 160326,
+      "source": "exec-4cfd15a7-8cad-4621-8913-8bcfc5a1a8d3.png",
+      "tool": "OpenAI ImageGen",
+      "prompt": "Edit this square gongbi album painting. Preserve the exact proportions, silhouette, framing, dark silk and lighting of this same pale salt-sand jadeite rough. Open one small polished window near center-left: vivid malachite green jade flesh with a shell-white hint and a narrow irregular hairline fissure near one edge. Visible exceptionally fine dark brown gongbi outlines and matte mineral color, warm light, azurite shadows. Everything else unchanged. No photo, 3D, text or watermark."
+    }
+  ],
+  "b2InspectionTexture": {
+    "file": "b2/stone-c-detail.jpg",
+    "source": "exec-242b5c95-bf6a-4be7-8966-0741061b425c.png",
+    "tool": "OpenAI ImageGen",
+    "prompt": "Edit exact square B2 gongbi painting. Preserve the same white salt-sand rough jadeite stone silhouette, crop, dark silk cloth and warm upper-left light. Add distinct but natural small moss-green mineral speckles around 27% x 48% y, a narrow crooked gray-green diagonal mineral band at 49% x 50% y, a tapering dark branching hairline fissure around 67% x 72% y, a faint shell-white wispy cloudy inclusion around 54% x 46% y. Integrated hand-painted mineral pigment texture, very fine ink lines, no cut window, no annotation, no text, no photorealism.",
+    "size": "880x880",
+    "bytes": 177304
+  },
+  "b2Windows": [
+    {
+      "file": "b2/window-color.png",
+      "size": "512x512",
+      "prompt": "Square macro material sprite, one isolated irregular almond-shaped shallow grinding window in pale white salt-sand jadeite crust, fills 87% of frame, flat straight-on view, no perspective tilt, fresh vivid yellow-green jade, smooth ground center, slight uneven pale rind and grit. Match the gongbi mineral-pigment jade reference with warm upper-left light, matte detail and fine tinted outlines, dark charcoal stone backdrop, grounded rough natural border. No perfect geometric ellipse, letters, logos, labels or hands. Produce one material texture only.",
+      "source": "exec-54141c78-c3da-4831-ae58-963d6b297b87.png",
+      "bytes": 178724,
+      "tool": "OpenAI ImageGen",
+      "crop": [
+        21,
+        60,
+        109,
+        132
+      ]
+    },
+    {
+      "file": "b2/window-edge.png",
+      "size": "512x512",
+      "prompt": "Square macro material sprite, one isolated irregular almond-shaped shallow grinding window in pale white salt-sand jadeite crust, fills 87% of frame, flat straight-on view, no perspective tilt, green jade with a distinct thin branching deep brown fissure cutting all the way across the ground face, jagged rim. Match the gongbi mineral-pigment jade reference with warm upper-left light, matte detail and fine tinted outlines, dark charcoal stone backdrop, grounded rough natural border. No perfect geometric ellipse, letters, logos, labels or hands. Produce one material texture only.",
+      "source": "exec-33d1af14-1df9-4c50-9f81-85733facb570.png",
+      "bytes": 194839,
+      "tool": "OpenAI ImageGen",
+      "crop": [
+        28,
+        47,
+        150,
+        131
+      ]
+    },
+    {
+      "file": "b2/window-thick.png",
+      "size": "512x512",
+      "prompt": "Square macro material sprite, one isolated irregular almond-shaped shallow grinding window in pale white salt-sand jadeite crust, fills 87% of frame, flat straight-on view, no perspective tilt, light desaturated green jade with clearly visible milky white cloudy cotton inclusions scattered within, thicker pale rough rind. Match the gongbi mineral-pigment jade reference with warm upper-left light, matte detail and fine tinted outlines, dark charcoal stone backdrop, grounded rough natural border. No perfect geometric ellipse, letters, logos, labels or hands. Produce one material texture only.",
+      "source": "exec-46c0aa25-62d9-4f8a-8f59-f523d5f4f947.png",
+      "bytes": 203134,
+      "tool": "OpenAI ImageGen",
+      "crop": [
+        18,
+        54,
+        122,
+        135
+      ]
+    }
+  ]
+}

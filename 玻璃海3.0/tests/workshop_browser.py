@@ -1,0 +1,140 @@
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+url=(Path(__file__).resolve().parents[1]/os.getenv('GLASS_SEA_RELEASE','玻璃海3.0-清欢.html')).as_uri()
+
+def btn(page,name):
+    return page.get_by_role('button',name=name,exact=True)
+
+def act(page,name):
+    return page.locator('button[data-action=workshopAction][data-value="'+name+'"]')
+
+def page_hash(page,key):
+    page.evaluate('(hash)=>{location.hash=hash}',key)
+    page.wait_for_function('(hash)=>location.hash===hash',arg=key)
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='msedge',args=['--enable-unsafe-swiftshader'])
+    ctx=browser.new_context(offline=True,viewport={'width':1260,'height':890})
+    page=ctx.new_page()
+    errors=[];remotes=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    page.on('request',lambda req:remotes.append(req.url) if req.url.startswith(('http:','https:')) else None)
+    page.goto(url+'#workshop')
+    expect(page.locator('.workshop-cards a')).to_have_count(6)
+    page.get_by_role('link',name='进入沧海弈棋').click()
+    expect(page.locator('.go-point')).to_have_count(81)
+    for index in range(5):
+        page.get_by_label('练习题',exact=True).select_option(str(index))
+        solution=page.evaluate('i=>GlassSea.goPuzzles[i].solution',index)
+        act(page,'go-place/'+str(solution)).click()
+        expect(page.locator('.work-feedback')).to_contain_text('找对了')
+    page.get_by_label('棋局模式',exact=True).select_option('local')
+    act(page,'go-place/40').click()
+    act(page,'go-place/39').click()
+    btn(page,'停一手').click()
+    btn(page,'停一手').click()
+    expect(page.locator('.work-feedback')).to_contain_text('公气')
+    btn(page,'确认数子').click()
+    btn(page,'回看棋谱').click()
+    btn(page,'上一手').click()
+    expect(page.locator('.work-feedback')).to_contain_text('回看')
+    page_hash(page,'#workshop/qin')
+    btn(page,'开始记录').click()
+    btn(page,'一弦').click()
+    page.keyboard.press('4')
+    btn(page,'结束记录').click()
+    btn(page,'保存音序').click()
+    expect(page.locator('.work-card')).to_have_count(1)
+    assert page.evaluate('workshop.sound.context?.state==="running"')
+    btn(page,'停止全部琴音').click()
+    assert page.evaluate('workshop.sound.notes.size===0')
+    page_hash(page,'#workshop/ink')
+    board=page.locator('#work-ink')
+    board.scroll_into_view_if_needed()
+    box=board.bounding_box()
+    page.mouse.move(box['x']+35,box['y']+40)
+    page.mouse.down()
+    page.mouse.move(box['x']+115,box['y']+82,steps=10)
+    page.mouse.up()
+    expect(page.locator('.work-feedback')).to_contain_text('1 笔')
+    btn(page,'盖一枚印记').click()
+    btn(page,'撤销').click()
+    expect(page.locator('.work-feedback')).to_contain_text('1 笔')
+    btn(page,'重做').click()
+    expect(page.locator('.work-feedback')).to_contain_text('2 笔')
+    btn(page,'保存水墨').click()
+    expect(page.locator('.work-card')).to_have_count(2)
+    page_hash(page,'#workshop/pottery')
+    for index in range(3):
+        page.get_by_label('器型',exact=True).select_option(str(index))
+        pieces=page.evaluate('i=>GlassSea.pottery[i].pieces',index)
+        for number,piece in enumerate(pieces):
+            act(page,'pot-select/'+str(piece['id'])).click()
+            if number==0 and piece['angle']!=0:
+                act(page,'pot-fit/'+str(piece['slot'])).click()
+                expect(page.locator('.work-feedback')).to_contain_text('还没有对上')
+            for _ in range(piece['angle']//90):
+                btn(page,'旋转断片 90°').click()
+            act(page,'pot-fit/'+str(piece['slot'])).click()
+        expect(page.locator('.pottery-slot.filled')).to_have_count(len(pieces))
+    page_hash(page,'#workshop/stars')
+    for index in range(3):
+        page.get_by_label('星宿图',exact=True).select_option(str(index))
+        chart=page.evaluate('i=>GlassSea.starCharts[i]',index)
+        for pointer in range(len(chart['points'])):
+            act(page,'star-point/'+str(pointer)).click()
+        expect(page.locator('.star-board line')).to_have_count(len(chart['edges']))
+        expect(page.locator('.work-feedback')).to_contain_text('连线完成')
+    page_hash(page,'#workshop/lantern')
+    page.get_by_label('灯形',exact=True).select_option('shell')
+    page.get_by_label('纹样',exact=True).select_option('dots')
+    page.get_by_label('题字（选填，仅自己可见）').fill('测试题字，只在本机')
+    btn(page,'放入水流').click()
+    expect(page.locator('.lantern-water .floating')).to_have_count(1)
+    btn(page,'保存浮灯').click()
+    expect(page.locator('.work-card')).to_have_count(3)
+    page.reload()
+    expect(page.locator('.work-card')).to_have_count(3)
+    expect(page.get_by_text('测试题字，只在本机')).to_be_visible()
+    data=page.evaluate("""()=>[JSON.stringify(save.exportBackup('game')),JSON.stringify(save.exportBackup('private'))]""")
+    assert '测试题字' not in data[0] and '测试题字' in data[1]
+    page_hash(page,'#culture')
+    expect(page.locator('.season-grid button')).to_have_count(24)
+    page.get_by_label('查看节气日期').fill('2026-03-21')
+    expect(page.locator('.page-heading')).to_contain_text('春分')
+    expect(page.get_by_text('下一节气 · 清明',exact=False)).to_be_visible()
+    page.get_by_role('button',name='月轮印',exact=True).click()
+    btn(page,'完成时令互动并收录').click()
+    expect(btn(page,'已收录，仍可回看')).to_be_visible()
+    assert page.evaluate('game.snapshot().culture.seasonMarks["term-chunfen"]')=='moon'
+    expect(page.get_by_role('heading',name='《赤壁赋》',exact=True)).to_be_visible()
+    expect(page.get_by_role('heading',name='宋元泉州的商贸网络')).to_be_visible()
+    assert page.locator('a[href="https://whc.unesco.org/en/list/1561/"]').count()==1
+    page_hash(page,'#journey')
+    btn(page,'进入初澜湾').click()
+    btn(page,'跳过引导').click()
+    page_hash(page,'#home')
+    btn(page,'开始布置').click()
+    page.get_by_role('button',name='水墨画框 可摆放 1').click()
+    page.locator('#home-board [data-value="0,0"]').click()
+    expect(page.locator('#home-board canvas[data-ink-work]')).to_be_visible()
+    page.get_by_role('button',name='自制浮灯 可摆放 1').click()
+    page.locator('#home-board [data-value="1,0"]').click()
+    expect(page.locator('#home-board .craft-lantern')).to_be_visible()
+    assert len(page.evaluate('Object.keys(game.snapshot().culture.done)'))>=15
+    assert not errors and not remotes,(errors,remotes)
+    print('六项玩法逐项操作、三类创作、二十四节气、海洋文明来源、隐私分离、庭院展出和刷新恢复通过')
+    mobile_ctx=browser.new_context(**p.devices['Pixel 7'],offline=True)
+    phone=mobile_ctx.new_page()
+    for route in ['#workshop/go','#workshop/ink','#workshop/lantern','#culture']:
+        phone.goto(url+route)
+        assert phone.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth'),route
+    phone.goto(url+'#workshop/ink')
+    btn(phone,'盖一枚印记').tap()
+    btn(phone,'保存水墨').tap()
+    expect(phone.locator('.work-card')).to_have_count(1)
+    print('手机模拟窄屏与触屏创作通过')
+    browser.close()
+

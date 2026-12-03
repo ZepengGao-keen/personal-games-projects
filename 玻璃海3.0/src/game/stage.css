@@ -1,0 +1,13 @@
+[hidden]{display:none!important}
+.save-notice{position:fixed;z-index:12;bottom:23px;left:50%;transform:translateX(-50%);max-width:min(640px,calc(100% - 28px));width:max-content;padding:9px 14px;border-radius:9px;background:#17343e;color:#f0ead7;border:1px solid #bda68385;font-size:13px;pointer-events:none}
+.journey-layout .panel{border-color:#80acaa46}
+.journey-layout .list-item{overflow-wrap:anywhere}
+.journey-layout .list-item:last-child{padding-bottom:0}
+.backup-picker{max-width:100%;font-size:13px}
+@media(max-width:680px){
+  .save-notice{bottom:66px}
+  #journey-link{display:none}
+  .hero-copy .actions{flex-wrap:wrap}
+}
+@media(max-width:385px){.hero-copy .primary,.hero-copy .ghost{padding-inline:11px}}
+

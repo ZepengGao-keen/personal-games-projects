@@ -1,0 +1,28 @@
+/* 工笔册页色层。布局、断点与横滑沿用主样式。 */
+:root {
+  --silk:#101a18;
+  --silk-raised:#203729;
+  --album-paper:#e8dcc2;
+  --malachite:#709677;
+  --azurite:#354f66;
+  --cinnabar:#9d402e;
+  --ochre:#77533c;
+  --leaf-gold:#c7a96c;
+}
+body {
+  background-color:var(--silk);
+  background-image:repeating-linear-gradient(0deg,#73927810 0 1px,transparent 1px 4px),linear-gradient(120deg,var(--silk-raised),var(--silk));
+}
+button,dialog,.paper,.notebook,.site-card,.ticket,.speech,.pinned {border-radius:2px}
+button {border-color:#b99a6285;background-color:#294136;color:#f5e8ce}
+button:hover:not(:disabled),button[aria-pressed=true] {border-color:var(--leaf-gold);background-color:#445442}
+.market-hud,.mountain-hud,body>header {background-color:#182a23;border-bottom:1px solid #a6854a87}
+.market-brand,header a,#approach,#confirm-window,#confirm-bid,#take-confirm,#handoff button {background-color:var(--cinnabar);border:1px solid #d9ae6a;color:#fff3d6;border-radius:2px}
+.paper,.notebook,dialog,.ticket {color:#2e3528;border-color:#a89063;background-color:var(--album-paper)}
+.notebook {background-image:repeating-linear-gradient(0deg,transparent 0 24px,#95784d25 25px 26px),linear-gradient(92deg,#cbb48b,#e8dcc2 11%,#dfd0b0)}
+.speech,.site-card {border-color:#a68c5680}
+.market .character-art {filter:saturate(.77) contrast(.99) brightness(.89)}
+.market .rival .character-art {object-position:65% 31%;filter:saturate(.73) brightness(.82)}
+.site-actions {display:flow-root}
+.miner-album-photo {float:left;width:56px;height:68px;object-fit:cover;object-position:center 33%;margin:0 10px 0 0;border:1px solid var(--leaf-gold);mask-image:radial-gradient(ellipse,#000 47%,transparent 91%)}
+@media(max-width:600px){.miner-album-photo{width:44px;height:54px}}

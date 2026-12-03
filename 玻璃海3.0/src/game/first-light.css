@@ -1,0 +1,77 @@
+/* 初澜湾、庭院和来信使用独立场景层，外围继续沿用原应用。 */
+.sea-nav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 19px;padding:5px 0;border-block:1px solid #82b6ad32}
+.sea-nav a{min-height:42px;display:inline-flex;align-items:center;padding:0 15px;border-radius:8px;color:#bbd4cf}
+.sea-nav a:hover,.sea-nav a[aria-current]{background:#27444a;color:#e2efdc}
+.sea-spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:18px;align-items:start}
+.sea-spread>*,.sea-spread .stack>.panel{min-width:0}
+.sea-chart{position:relative;min-height:420px;isolation:isolate;overflow:hidden;border:1px solid #83afaa50;border-radius:15px;background:#134349}
+.sea-chart::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(152deg,#0f2733 4%,#1444488c 42%,#214b3f5d 74%),var(--station-0) 56% 61%/cover;opacity:.78}
+.sea-chart::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 80% 84%,transparent 0 12px,#badebc16 13px 14px,transparent 15px 27px);mask-image:linear-gradient(130deg,transparent 12%,black 70%);pointer-events:none}
+.chart-moor{max-width:295px;padding:18px 21px;text-shadow:0 1px 10px #0b282b}
+.chart-moor h2{font-family:var(--serif);font-size:31px;font-weight:500}
+.chart-moor p{font-size:13px;color:#cce4df;line-height:1.6}
+.chart-moor button{margin-top:16px}
+.chart-watermark{position:absolute;right:15px;bottom:13px;font:500 13px var(--serif);letter-spacing:.25em;color:#e6eee09c}
+.sea-pin{position:absolute;top:var(--y);left:var(--x);transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;
+  white-space:nowrap;min-height:40px;padding:0 10px;border:1px solid #b7e6d978;border-radius:30px;background:#09282ded;color:#ebf4de;font-size:13px;box-shadow:0 3px 17px #0a2d3866}
+.sea-pin:hover{background:#234c43;border-color:#d2e2b6}
+.pin-dot{width:7px;height:7px;border-radius:100%;background:#e9d6a2;box-shadow:0 0 0 4px #e9d6a228}
+.sea-pin[data-found=true] .pin-dot{background:#aadeb0;box-shadow:0 0 0 4px #aadeb026}
+.sea-discovery{margin:0;min-height:47px;padding:11px 13px;background:#102a30;color:#d3e5db;font-size:13px;border-radius:8px}
+.sea-discovery p{margin:0}
+.sea-discovery strong+p{margin-top:3px}
+.sea-shortcuts,.sea-ledger{margin-top:14px}
+.sea-story{background:linear-gradient(140deg,#244745,#102c35);line-height:1.77}
+.sea-story h2{font:500 28px var(--serif)}
+.speaker-name{color:#edd7a7;font-weight:600;margin-bottom:0;font-size:13px}
+.sea-story p.speaker-name+p{margin-top:4px}
+.sea-cue{padding:8px 10px;border-left:2px solid #a4c2a8;background:#0b2f3861;color:#e0e9d4;font-size:13px}
+.sea-story .text-button{margin-top:13px}
+.garden-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.garden-head h2{font:500 23px var(--serif)}
+.garden-water{width:100%;--sand:#b7b798;--shade:#426b6d;--water:#143d43;isolation:isolate;position:relative;overflow:hidden;border:1px solid #729f936e;border-radius:13px;
+  min-height:390px;aspect-ratio:1.65;background:radial-gradient(ellipse at 35% 22%,#93bca687,transparent 65%),linear-gradient(159deg,#17383f,var(--water))}
+.garden-water[data-light=amber]{--sand:#b9a681;--shade:#796849;--water:#374842}
+.garden-water[data-light=moon]{--sand:#859bab;--shade:#334e64;--water:#10213b}
+.garden-water[data-surface=stone] .garden-sand{--surface:#7ea29b;background:repeating-linear-gradient(31deg,transparent 0 24px,#163b3b35 25px 27px,transparent 28px 43px),repeating-linear-gradient(151deg,transparent 0 31px,#163b3b41 32px 34px,transparent 35px 56px),linear-gradient(140deg,var(--surface),var(--shade))}
+.garden-sand{position:absolute;inset:12% 2% 4%;border-radius:47% 48% 34% 41%;background:repeating-radial-gradient(ellipse at 64% 89%,transparent 0 8px,#163a371b 10px 13px,transparent 15px 21px),radial-gradient(ellipse at 43% 25%,var(--sand),var(--shade) 76%);
+  box-shadow:0 0 28px 18px #0d2c392d,inset 0 0 38px 17px #1c465a67;transform:rotate(-6deg)}
+.garden-grid{position:absolute;inset:17% 12% 11%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:4px}
+.garden-slot{min-width:0;display:grid;place-items:center;position:relative;isolation:isolate}
+button.garden-slot{border:1px solid #daebd77d;border-radius:6px;background:#123a3b34;touch-action:none}
+button.garden-slot:hover,.garden-slot[aria-pressed=true]{border-color:#fff5bf;background:#f7ed9a4b}
+.garden-slot.is-dragging{opacity:.48}
+.cell-center{width:4px;height:4px;border-radius:50%;background:#e3e6d180}
+.garden-rock{position:absolute;top:14%;left:10%;width:18%;height:19%;border-radius:37% 55% 31% 52%;transform:rotate(-18deg);background:linear-gradient(156deg,#9db0a4,#456461 47%,#284f57);box-shadow:8px 10px 12px #12393b64}
+.garden-plant{position:absolute;top:19%;left:5%;width:12%;height:28%;transform:rotate(-10deg);background:linear-gradient(110deg,#426f5c,#7ea887);clip-path:polygon(56% 100%,44% 100%,6% 5%,24% 20%,45% 69%,38% 2%,58% 15%,61% 65%,92% 10%,100% 26%);opacity:.85}
+.garden-plant-right{top:55%;left:auto;right:6%;transform:scale(.8) rotate(24deg)}
+.garden-prop{width:46px;height:42px;position:relative;display:block;transform:rotate(var(--angle));filter:drop-shadow(4px 5px 3px #142f36a3);pointer-events:none}
+.garden-prop::before,.garden-prop::after{content:"";position:absolute;display:block}
+.garden-prop.lamp{background:radial-gradient(ellipse,#ffe5a68e,transparent 70%);box-shadow:0 0 19px 5px #fbd88458;border-radius:52%}
+.garden-prop.lamp::before{inset:18% 17% 20%;background:radial-gradient(ellipse at 50% 54%,#fdeaaf 0 18%,#bf965e 33%,#586c64 37% 53%,#365458 60%);clip-path:polygon(50% 0,95% 26%,75% 44%,77% 77%,94% 87%,88% 100%,10% 100%,5% 86%,26% 74%,26% 44%,4% 28%)}
+.garden-prop.shell::before{inset:20% 14%;background:repeating-conic-gradient(from 288deg at 50% 88%,#ecdab1 0 9deg,#bf8971 10deg 15deg);clip-path:ellipse(48% 50% at 47% 50%);border-radius:45% 54% 60% 40%}
+.garden-prop.grass::before{inset:0 20%;background:linear-gradient(110deg,#476a5f,#a6caa1);clip-path:polygon(44% 100%,4% 13%,24% 27%,46% 74%,38% 5%,57% 19%,63% 60%,92% 10%,100% 23%,58% 100%)}
+.garden-prop.cup::before{inset:24% 11% 18%;border-radius:45% 45% 50% 50%;background:linear-gradient(#e1e9b6 0 14%,#2e5e56 16% 40%,#9fcbbb 42% 69%,#55786c 72%)}
+.garden-prop.ribbon::before{inset:16% 10%;background:linear-gradient(133deg,#dac4d5,#7a769a);clip-path:polygon(0 12%,37% 29%,72% 0,100% 14%,100% 37%,59% 23%,39% 67%,100% 57%,100% 93%,41% 90%,7% 100%,20% 54%)}
+.garden-stock-list,.garden-settings{display:grid;gap:7px;margin-bottom:11px}
+.garden-stock{display:flex;align-items:center;gap:10px;text-align:left;min-height:47px;padding:4px 10px;border:1px solid #87b6ac58;border-radius:7px;background:#16353d}
+.garden-stock[aria-pressed=true]{border-color:#e5dbac;background:#355046}
+.garden-stock:disabled{opacity:.68;cursor:default}
+.garden-stock small{display:block;font-size:11px;color:#c0d1c8}
+.garden-settings label{display:grid;grid-template-columns:38px auto;gap:8px;align-items:center}
+.garden-tools{margin-top:10px}
+.travel-main form .fields{gap:10px}
+.traveler-card{display:flex;gap:11px;align-items:center;padding-bottom:10px;margin-bottom:13px;border-bottom:1px solid #abbca539}
+.traveler-card h3{margin:0}
+.traveler-card p{font-size:13px;margin:0}
+.traveler-mark{display:grid;place-items:center;width:46px;height:46px;flex:none;background:#23474b;border:1px solid #acccc278;border-radius:50%}
+.traveler-mark i{width:28px;height:17px;background:linear-gradient(110deg,#d4ad83 0 27%,#f1e2c7 28% 40%,#c17f5a 41% 65%,#f0dfba 66% 79%,#ba8259 80%);clip-path:polygon(0 50%,15% 22%,39% 11%,65% 22%,76% 42%,100% 12%,100% 88%,76% 57%,65% 78%,38% 89%,14% 74%)}
+.tide-letter{margin:11px 0 0;padding:clamp(14px,3vw,28px);border:1px solid #adbea577;border-radius:10px;background:linear-gradient(142deg,#274847,#102f38)}
+.tide-letter h3{font:500 25px var(--serif)}
+.letter-kicker,.letter-observation,.letter-status{font-size:13px;color:#bcd2c5}
+.letter-signature{text-align:right;color:#e8d5a7}
+.archive-title{margin-top:22px}
+.letter-archive{margin-top:9px;padding:8px 10px;border:1px solid #9bad9e57;border-radius:8px}
+@media(max-width:820px){.sea-spread{grid-template-columns:minmax(0,1fr)}.sea-chart{min-height:360px}.garden-water{min-height:330px}}
+@media(max-width:460px){.sea-pin{font-size:11px;padding:0 8px}.sea-chart{min-height:335px}.chart-moor{padding:14px}.chart-moor h2{font-size:24px}.chart-moor p{font-size:11px;max-width:70%}.garden-water{min-height:265px}.garden-grid{inset:15% 7% 11%;gap:3px}.garden-prop{width:36px;height:34px}.sea-nav a{font-size:13px;padding:0 10px}}
+

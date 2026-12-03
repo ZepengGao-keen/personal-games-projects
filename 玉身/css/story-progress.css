@@ -1,0 +1,47 @@
+/* Keep the real controls in their scenes so focus and existing bindings stay intact. */
+#screen {
+  --progress-gap: max(12px, env(safe-area-inset-bottom, 0px));
+  --progress-width: min(22rem, calc(100vw - 24px));
+}
+#screen:has([data-story-progress]:not([hidden]),[data-story-progress-bar]) {
+  padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));
+}
+#screen [data-story-progress],#screen [data-story-progress-bar] {
+  position:fixed;z-index:35;left:50%;bottom:var(--progress-gap);
+  width:var(--progress-width);margin:0;transform:translateX(-50%);
+}
+#screen [data-story-progress-bar] {
+  display:flex;gap:8px;align-items:stretch;
+}
+#screen [data-story-progress-bar]>button {flex:1;min-width:0;margin:0}
+#screen [data-story-progress-bar]>#intro-skip,
+#screen [data-story-progress-bar]>#handoff-end-home {flex:0 1 38%}
+#screen [data-story-progress][hidden],
+#screen:has(#cut-tutorial-next) #cut-place {display:none}
+#screen [data-cut-selection] {width:calc((var(--progress-width) - 16px) / 3);padding-inline:4px}
+#screen [data-cut-selection][data-choose="beads"] {left:calc(50% - (var(--progress-width) + 8px) / 3)}
+#screen [data-cut-selection][data-choose="bracelet"] {left:calc(50% + (var(--progress-width) + 8px) / 3)}
+
+#screen .field-caption [data-story-progress] {
+  position:static;align-self:flex-start;width:100%;transform:none;
+}
+#screen:has(>.field-route):after {display:none}
+
+@media(max-width:700px) {
+  #screen .cut-bench #cut-run,#screen .handoff-panel #handoff-materials {
+    position:static;width:100%;transform:none;
+  }
+  #screen:has(.cut-bench #cut-run,.handoff-panel #handoff-materials):after {display:none}
+}
+
+#screen .guide-handover [data-story-progress] {
+  position:static;width:100%;margin-top:8px;transform:none;
+}
+#screen:has(.guide-handover):after {display:none}
+
+#screen :is(button,[role="button"],svg,select):focus-visible {outline:2px solid #ffe3a6;outline-offset:3px}
+#screen .guide-approach #approach,#screen .archive-content-body #archive-inspect {
+  position:static;transform:none;
+}
+#screen:has(.guide-approach,#archive-inspect) {padding-bottom:0;scroll-padding-bottom:0}

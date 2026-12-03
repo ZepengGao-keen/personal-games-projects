@@ -1,0 +1,78 @@
+/* 清欢坊的棋盘、绢面、陶片、水灯与星图。 */
+.work-split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:18px;align-items:start}
+body .work-top{margin-bottom:14px}
+.work-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:11px}
+.work-fields label{min-width:0}
+.work-feedback{min-height:42px;padding:10px 12px;background:#153339;color:#d7e8d9;border-radius:6px;margin-top:8px}
+.go-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));aspect-ratio:1;isolation:isolate;max-width:536px;padding:3%;
+ background:repeating-linear-gradient(96deg,#e1bb831c 0 7px,#8252291c 9px 10px),linear-gradient(142deg,#d0ac79,#b08250);border:1px solid #efce8a;box-shadow:inset 0 0 40px #62472988;border-radius:9px}
+.go-point{min-width:0;min-height:0;display:grid;place-items:center;position:relative;background:none;border:0;padding:0;isolation:isolate}
+.go-point::before,.go-point::after{content:"";display:block;position:absolute;left:0;right:0;top:50%;border-top:1px solid #4b392b;z-index:-1}
+.go-point::after{left:50%;right:auto;top:0;bottom:0;border-left:1px solid #4b392b;border-top:0}
+.go-point:nth-child(9n+1)::before{left:50%}.go-point:nth-child(9n)::before{right:50%}
+.go-point:nth-child(-n+9)::after{top:50%}.go-point:nth-child(n+73)::after{bottom:50%}
+.go-point:hover{background:#e3cf9e55}
+.go-point i{display:block;width:82%;height:82%;border-radius:50%;pointer-events:none}
+.go-point.black i{background:radial-gradient(circle at 37% 31%,#6b6b61,#20242a 44%,#10191e);box-shadow:2px 2px 4px #47362799}
+.go-point.white i{background:radial-gradient(circle at 37% 31%,#fffae8,#e3d6ba 61%,#a89f84);box-shadow:2px 2px 4px #47362799}
+.go-point.latest i{border:2px solid #a65e4c}.go-point.dead i{opacity:.36}
+.qin-board{padding:18px 30px;border:1px solid #ab875e;border-radius:12% 28% 23% 8% / 11% 19% 22% 12%;
+ background:repeating-linear-gradient(176deg,transparent 0 8px,#97662c36 10px,transparent 12px 20px),linear-gradient(110deg,#302a27,#472f2a 35%,#2b2e2d);box-shadow:inset 0 0 22px #d79b5f35}
+.qin-board .qin-string{display:block;text-align:left;width:100%;height:47px;border:0;background:linear-gradient(transparent 49%,#e3c991 49% 53%,transparent 53%) 86px 0 / calc(100% - 86px) 100% no-repeat;color:#f1e2bb;padding:6px 14px;font-size:13px}
+.qin-string.qin-next{color:#def1bf;box-shadow:inset 0 0 13px #b3c78692;border-radius:5px}
+.is-ringing{animation:ring-a-note .85s ease-out}
+@keyframes ring-a-note{from{transform:scaleY(.88);filter:brightness(1.45)}to{transform:scaleY(1);filter:brightness(1)}}
+#work-ink{display:block;width:100%;aspect-ratio:768/430;touch-action:none;border:5px solid #57726a;background:#e6e4cb;border-radius:7px}
+.pottery-case{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border-radius:30% 30% 20% 20%;padding:15px 15% 21px;
+ background:radial-gradient(ellipse at 46% 39%,#577f6b,#213f3d 74%);margin:12px 0;}
+.pottery-case.cup{border-radius:9% 9% 45% 45%}
+.pottery-slot,.pottery-piece{display:grid;place-items:center;gap:1px;color:#e8ecd3;border:1px solid #b4c5a96b;background:#163b3cb0;border-radius:7px;min-height:78px;padding:5px;font-size:12px}
+.pottery-slot.filled{background:#47766d}
+.shard-tray{display:flex;gap:6px;flex-wrap:wrap}
+.pottery-piece{min-width:76px}.pottery-piece[aria-pressed=true]{border:2px solid #e4d6a4}
+.shard{display:block;width:45px;height:40px;transform:rotate(var(--turn,0deg));background:radial-gradient(ellipse at 27% 34%,#caf0c2,#61917f 71%);filter:drop-shadow(1px 3px 2px #071d20)}
+.pottery-slot:not(.filled) .shard{background:#395958;filter:none}
+.shard-0{clip-path:polygon(5% 20%,100% 10%,83% 63%,38% 82%,9% 65%)}
+.shard-1{clip-path:polygon(5% 35%,82% 5%,98% 48%,70% 92%,15% 83%)}
+.shard-2{clip-path:polygon(33% 7%,92% 3%,82% 55%,100% 89%,42% 100%,3% 58%)}
+.shard-3{clip-path:polygon(15% 28%,66% 5%,91% 47%,100% 78%,14% 91%,1% 62%)}
+.shard-4{clip-path:polygon(8% 13%,49% 4%,94% 34%,67% 76%,52% 92%,16% 70%)}
+.shard-5{clip-path:polygon(43% 0,94% 37%,100% 86%,33% 99%,0 60%)}
+.star-board{height:clamp(225px,38vw,360px);position:relative;background:radial-gradient(ellipse at 63% 29%,#53608e71,transparent 62%),linear-gradient(158deg,#233254,#0c223e);border:1px solid #8aa7cc65;border-radius:12px;margin-top:12px;isolation:isolate}
+.star-board svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;stroke:#d0e4e1;stroke-width:.6;opacity:.8;overflow:visible}
+.star-dot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#dbedec}
+.star-dot i{width:10px;height:10px;border-radius:50%;background:#dce8e7;box-shadow:0 0 15px 3px #cee3e8a0}
+.star-dot[aria-pressed=true] i,.star-dot:hover i{background:#ffda94;box-shadow:0 0 15px 4px #ffd494a7}
+.star-dot span{position:absolute;right:3px;bottom:0;font-size:11px}
+.lantern-water{height:clamp(215px,38vw,355px);display:grid;place-items:center;isolation:isolate;border-radius:13px;overflow:hidden;
+ background:repeating-radial-gradient(ellipse at 50% 63%,transparent 0 16px,#88b7ad30 17px 19px,transparent 20px 29px),radial-gradient(ellipse at center,#335560,#142e41 70%);border:1px solid #85bab26d}
+.craft-lantern{position:relative;display:block;width:116px;height:116px;isolation:isolate;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--paper),transparent 20%))}
+.craft-lantern i{position:absolute;inset:14% 37% 44%;background:var(--paper);border-radius:54% 53% 32% 35%;transform-origin:50% 88%;transform:rotate(var(--a));opacity:calc(.49 + var(--light) * .48);box-shadow:inset 0 0 8px #7659427c}
+.craft-lantern.paper i{border-radius:5%}.craft-lantern.shell i{border-radius:70% 10% 65% 30%}
+.craft-lantern.ripples i{background:repeating-linear-gradient(#fff4b54b 0 2px,#5d3c461b 3px 5px,transparent 6px 10px),var(--paper)}
+.craft-lantern.dots i{background:radial-gradient(#f5efbe9d 28%,transparent 34%) 0 0/8px 8px,var(--paper)}
+.craft-lantern b{position:absolute;inset:44% 43%;background:#fff5be;border-radius:50%;opacity:var(--light)}
+.craft-lantern.floating{animation:lantern-glide 4.8s ease-out forwards}
+@keyframes lantern-glide{0%{transform:translate(0,7%) rotate(-5deg)}100%{transform:translate(85%,-28%) rotate(14deg) scale(.76)}}
+.work-archive-panel{margin-top:17px}.work-archive{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.work-card{border:1px solid #88b7af5e;border-radius:8px;padding:10px;min-width:0;overflow-wrap:anywhere}
+.work-card canvas{display:block;width:100%;max-width:208px;border:1px solid #718d78}.work-card .craft-lantern{margin:auto;height:65px;width:65px}
+.garden-slot canvas,.garden-stock canvas{display:block;width:40px;height:28px;border:3px solid #798c66;transform:rotate(var(--angle))}
+.garden-slot .craft-lantern,.garden-stock .craft-lantern{width:40px;height:40px;pointer-events:none}
+.season-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:13px}
+.season-grid button{min-width:0;min-height:42px;background:#254645;color:#e3efdb;border:1px solid #b1bea244;border-radius:6px;padding:3px}
+.season-grid button[aria-pressed=true]{background:#d4dfba;color:#15352e}
+.culture-heading{margin-top:19px;font:500 25px var(--serif)}
+@media(max-width:800px){.work-split{grid-template-columns:minmax(0,1fr)}.work-archive{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.season-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.work-archive{grid-template-columns:minmax(0,1fr)}.qin-board{padding:12px 17px}.qin-board .qin-string{height:44px}}
+
+
+.season-art{height:86px;margin:12px 0;display:flex;gap:12px;align-items:center;justify-content:center;border:1px solid #a9b99778;border-radius:8px;background:linear-gradient(130deg,#315f59,#20464a);color:#ebf0dc}
+.season-art[data-season=夏]{background:linear-gradient(145deg,#647450,#386a60)}
+.season-art[data-season=秋]{background:linear-gradient(145deg,#706547,#415e57)}
+.season-art[data-season=冬]{background:linear-gradient(145deg,#3b5666,#263e56)}
+.season-art span{font:500 18px var(--serif)}
+.season-imprint{display:block;width:43px;height:43px;border:1px solid #e4e0b776;border-radius:50%;background:#d1ddac20}
+.season-imprint.wave{background:repeating-radial-gradient(ellipse at 38% 52%,transparent 0 5px,#e2ead3a6 6px 7px,transparent 8px 11px)}
+.season-imprint.leaf{border-radius:105% 23% 105% 25%;background:linear-gradient(150deg,#cfdc9d,#669a75);transform:rotate(-14deg)}
+.season-imprint.moon{background:radial-gradient(circle at 65% 30%,#2a4652 0 43%,transparent 45%),#e8d9a5}

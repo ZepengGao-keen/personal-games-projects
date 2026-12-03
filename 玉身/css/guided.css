@@ -1,0 +1,188 @@
+/* 带教布局复用原有山场、雨棚、册页和原石美术。 */
+.guided-mode>header,.guided-mode>footer{display:none}.guided-mode main{max-width:none;padding:0}.guide-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px clamp(8px,3vw,38px);background:#14241c;border-bottom:1px solid #93734b;color:#ecd6a4}.guide-goal{margin-right:auto}.guide-hud button{padding:4px 8px}.guide-approach{height:calc(100dvh - 62px);overflow:hidden}.guide-market{height:auto;min-height:calc(100dvh - 62px);overflow:hidden}.guide-layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(220px,1fr);gap:18px;max-width:1200px;margin:auto;padding:12px 20px 22px}.guide-table .guide-layout{grid-template-columns:minmax(0,650px);justify-content:center}.guide-workbench{min-width:0}.guide-stage{position:relative;display:grid;place-items:center;min-height:180px}.guide-specimen{width:min(100%,440px);height:clamp(180px,35vh,315px);position:relative}.guide-specimen>svg,.guide-stone-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.guide-stone-photo{mask-image:radial-gradient(ellipse,#000 40%,transparent 75%)}.guide-specimen:has(.guide-stone-photo.ready)>svg{opacity:0}.guide-inspect .guide-specimen{transform:scale(1.05)}.observed-magnifier .guide-specimen::after,.observed-light .guide-specimen::after{content:'';position:absolute;inset:17% 31%;border-radius:50%;pointer-events:none}.observed-magnifier .guide-specimen::after{border:2px solid #dfba76;backdrop-filter:contrast(1.18);box-shadow:0 0 25px #07110c80}.observed-light .guide-specimen::after{background:radial-gradient(ellipse,#ffe9a968,transparent 70%);mix-blend-mode:screen}.guide-work{background:#18271de8;padding:12px;border:1px solid #c2a46c88;border-radius:3px}.guide-tools,.guide-options{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-bottom:7px}.guide-tools [aria-pressed=true]{border:2px solid #efd186;background:#4c5939}.guide-tools button:disabled{opacity:.48}.guide-notebook{position:relative;inset:auto;max-height:min(78vh,720px);font-size:.94rem}.guide-notebook li{margin-bottom:7px}.guide-question h2{font-size:1.12rem;margin-bottom:6px}.guide-feedback{padding:6px 9px;border-left:3px solid;margin:6px 0;background:#14271e}.guide-feedback.right{color:#b9e5a7;border-color:#87b96f}.guide-feedback.wrong{color:#ffc7b0;border-color:#d68165}.guide-observation{color:#e8d6a7}.guide-point{position:absolute;z-index:1;background:#604627;border-color:#ebcb81}.guide-point-color{top:43%;left:36%}.guide-point-edge{top:60%;left:61%}.site-card[aria-pressed=true]:disabled{opacity:1}.prologue-mode .guide-question .guide-options button{max-width:100%}
+@media(max-width:600px){.guide-hud{font-size:.75rem;gap:5px}.guide-goal{flex:1 0 100%;order:3}.guide-layout{grid-template-columns:minmax(0,1fr);gap:7px;padding:7px 8px 14px}.guide-stone-photo{object-position:center}.guide-specimen{height:190px}.guide-notebook{padding:8px;max-height:190px}.guide-work{padding:8px}.guide-options button{flex:1 1 100%;text-align:left}.guide-approach{height:calc(100dvh - 90px)}.guide-approach .approach-prompt{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:90%}}
+
+/* 场景转场。印章独立于切场遮罩，不拦截焦点或点击。 */
+.scene-transition{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.scene-transition[hidden]{display:none}.scene-transition.blocking{pointer-events:auto}.scene-transition>div:not(.transition-seal){display:none;position:absolute;inset:0}.scene-transition.ink .transition-ink{display:block;background:radial-gradient(circle at var(--x) var(--y),#526455,#203c30 48%,#ddcdb0);animation:scene-ink var(--duration) ease-in-out both}.scene-transition.page .transition-page{display:block;background:linear-gradient(90deg,#d6c195,#f2e9d5 20%,#e8d9ba 85%,#b39459);box-shadow:0 0 28px #0007;animation:scene-page var(--duration) cubic-bezier(.42,0,.32,1) both}.scene-transition.light .transition-light{display:block;background:radial-gradient(circle at var(--x) var(--y),#fff1ba 5%,#e5b86d 24%,#806140 55%,#263b30 83%);animation:scene-light var(--duration) ease both}.transition-seal{position:absolute;z-index:1;left:50%;top:47%;width:95px;height:95px;display:grid;place-items:center;opacity:0;pointer-events:none;border:3px double #d0674f;color:#ff947d;background:#261b16b7;font:32px "Kaiti SC",serif}.transition-seal.seal-right{border-color:#89c87d;color:#bce2a6;background:#182c21bb}
+@keyframes scene-ink{0%{clip-path:circle(0 at var(--x) var(--y));opacity:.6}48%,51%{clip-path:circle(150% at var(--x) var(--y));opacity:1}100%{clip-path:circle(150% at var(--x) var(--y));opacity:0}}
+@keyframes scene-page{0%{transform:translateX(-103%)}48%,52%{transform:translateX(0)}100%{transform:translateX(103%)}}
+@keyframes scene-light{0%{clip-path:circle(0 at var(--x) var(--y));opacity:.5}48%,52%{clip-path:circle(150% at var(--x) var(--y));opacity:1}100%{clip-path:circle(150% at var(--x) var(--y));opacity:0}}
+.guide-inspect.stone-moving .guide-specimen{animation:stone-lift .45s cubic-bezier(.2,.75,.3,1) both}.guide-table.stone-moving .guide-specimen{animation:stone-lift .45s cubic-bezier(.2,.75,.3,1) reverse both}.stone-moving .guide-notebook{animation:note-slide .45s ease-out both}@keyframes stone-lift{from{transform:translateY(10px) scale(.91);opacity:.7}to{transform:translateY(-5px) scale(1.05);opacity:1}}@keyframes note-slide{from{transform:translateX(20px);opacity:.1}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.scene-transition *, .stone-moving *{animation:none!important}}
+
+/* 实物工具与局部观察层 */
+.field-intro{padding-top:clamp(95px,22vh,235px)}.field-intro p{max-width:38ch;text-shadow:0 1px 6px #101510}
+.physical-tools{display:flex;gap:9px;align-items:end;margin:10px 0}.physical-tools button{min-width:0;display:grid;justify-items:center;align-content:end;gap:4px;min-height:68px;flex:1;touch-action:none;background:#2d392c;border-radius:3px;color:#e1cfaa}.physical-tools button:disabled{opacity:.48}.physical-tools button[aria-pressed=true]:not(:disabled){border-color:#d5b470;background:#4b5035;cursor:grab}.physical-tools button.held{cursor:grabbing}.physical-tools button.held .physical-icon{transform:translateY(-3px) rotate(-16deg)}.physical-icon{display:block;position:relative;width:45px;height:22px}.icon-magnifier::before{content:'';position:absolute;left:3px;top:0;width:19px;height:19px;border:3px solid #c4a06a;border-radius:100%;background:#729d8740}.icon-magnifier::after{content:'';position:absolute;left:22px;top:16px;width:19px;height:5px;background:#936141;transform:rotate(35deg)}.icon-light{height:14px;background:linear-gradient(90deg,#706750 65%,#343731 66% 85%,#d8bd81 88%);border:1px solid #9e8c65;border-radius:4px}.icon-window::before{content:'';position:absolute;top:4px;left:3px;width:32px;height:13px;border-radius:3px;background:#886248;border:1px solid #b29368}.icon-window::after{content:'';position:absolute;left:32px;top:2px;width:9px;height:17px;border-radius:50%;background:#a29982;border:1px solid #dfc79b}
+.inspection-optic,.inspection-marks,.inspection-filter{position:absolute;inset:0;pointer-events:none}.inspection-optic{display:none;z-index:2}.inspection-optic.active{display:block}.inspection-filter{clip-path:circle(37px at var(--look-x) var(--look-y))}.inspection-filter svg{width:100%;height:100%}.inspection-optic.magnifier::after,.inspection-optic.light::after{content:'';position:absolute;left:var(--look-x);top:var(--look-y);transform:translate(-50%,-50%)}.inspection-optic.magnifier::after{width:74px;height:74px;border:3px solid #c8a467;border-radius:50%;backdrop-filter:contrast(1.4) brightness(1.23);box-shadow:inset 0 0 8px #34282199,0 2px 8px #10181199}.inspection-optic.light::after{width:122px;height:71px;background:radial-gradient(ellipse,#fff0b391 0%,#e9ca5f39 39%,transparent 70%);clip-path:polygon(0 42%,100% 0,100% 100%,0 58%);mix-blend-mode:screen}.inspection-optic.light .inspection-filter{clip-path:ellipse(56px 38px at var(--look-x) var(--look-y))}.inspection-optic.light .mag-features,.inspection-optic.magnifier .light-features{display:none}.inspection-marks{z-index:3}.found-marker{position:absolute;transform:translate(-50%,-145%);background:#21352ded;color:#f1d89e;padding:2px 5px;border:1px solid #a88755;font-size:.72rem;white-space:nowrap}.workshop-window{position:absolute;top:var(--cut-y);left:var(--cut-x);transform:translate(-50%,-50%) rotate(-13deg);width:13%;height:9%;border:2px solid #bbb793;border-radius:50%;background:radial-gradient(ellipse at 37% 29%,#b4e3a1,#3c7d4a 60%,#203c2a);box-shadow:0 2px 4px #121c12}.workshop-window.edge{background:linear-gradient(120deg,transparent 47%,#3d3426 49% 53%,transparent 55%),radial-gradient(ellipse,#acd789,#427849 60%,#22372a)}.workshop-window.thick{background:radial-gradient(circle at 33% 43%,#d8d3b0 6%,transparent 18%),radial-gradient(circle at 65% 58%,#d9d4b2 7%,transparent 17%),radial-gradient(ellipse,#b8d5a4,#7a9b70 60%,#4b5a40)}.workshop-window.grinding{animation:grind .45s ease-out both}.workshop-window.grinding::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#e8d5a16e,transparent 68%);animation:stone-dust .55s ease-out both}@keyframes grind{from{opacity:.15;clip-path:circle(8%)}to{opacity:1;clip-path:circle(70%)}}@keyframes stone-dust{to{transform:scale(2);opacity:0}}
+.guide-point{transform:translate(-50%,-50%);padding-inline:5px;font-size:.8rem}.inspection-card{border-left:3px solid #ab9059;padding:6px 10px;margin:7px 0;background:#26392d;animation:note-slide .25s ease-out both;color:#f2dbad}.inspection-card p,.guide-notebook li p{margin:0 0 3px}.guide-notebook li p{font-size:.85rem}.window-reference{width:120px;height:120px;object-fit:contain;float:right}.guide-handover{box-shadow:none;border-radius:2px}.guide-handover h2{font-size:1.1rem}
+@media(max-width:600px){.guide-stage{min-height:170px}.guide-specimen{height:190px}.guide-point{font-size:.68rem}.guide-notebook{max-height:none}.physical-tools{gap:5px}.physical-tools button{padding:4px}.field-intro{padding-top:22vh}}
+@media(prefers-reduced-motion:reduce){.inspection-card,.workshop-window.grinding,.workshop-window.grinding::after{animation:none!important}}
+.inspection-enlargement{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.22);transform-origin:var(--look-x) var(--look-y);filter:brightness(1.14)}.inspection-filter svg{position:relative}
+
+.field-route .field-intro{display:flex;align-items:flex-end;min-height:calc(100dvh - 66px);padding-top:clamp(90px,22vh,230px);padding-bottom:clamp(22px,6vh,65px)}.field-caption{width:min(100%,570px);background:#17281fee;border:1px solid #aa8c60;padding:clamp(12px,3vw,24px);border-radius:3px}.field-caption h1{font-size:clamp(2rem,5vw,3.35rem)}.field-caption p{max-width:none}.field-observation{margin:10px 0 12px;padding:8px 10px;border-left:2px solid #c7a46a;background:#354335a0}.field-observation strong{color:#f4d59d}.field-route .mountain-art{object-position:center}
+
+/* 擦查细节取自石面纹理。进度提示放到画布下方。 */
+.tool-object{position:relative;display:grid;place-items:center;width:clamp(60px,10vw,105px);height:52px}.tool-sprite{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 4px 3px #0f1514aa)}.tool-object:has(.tool-sprite.ready) .physical-icon{visibility:hidden}.physical-tools .held .tool-sprite{transform:translateY(-4px);filter:drop-shadow(0 7px 5px #0f1514aa)}.workshop-stone{width:min(100%,315px);height:auto;aspect-ratio:1}.inspection-filter .inspection-texture{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse,#000 42%,transparent 78%)}.inspection-optic.magnifier .inspection-texture{transform-origin:var(--look-x) var(--look-y);transform:scale(1.13)}.inspection-optic.magnifier::after{border:1px solid #c09f72;backdrop-filter:none;box-shadow:inset 0 0 7px #493d2b40}.inspection-optic.light::after{background:radial-gradient(ellipse,#ffeabe64,#a2c25f26 36%,transparent 70%)}.held-sprite{position:absolute;left:var(--look-x);top:var(--look-y);width:64px;height:60px;object-fit:contain;transform:translate(3px,18px);z-index:3}.inspection-optic.light .held-sprite{transform:translate(-65px,10px)}.found-marker{width:6px;height:6px;padding:0;border-radius:50%;border:1px solid #e5d2ab;background:#67583b;transform:translate(-50%,-50%);box-shadow:0 0 4px #221e17a0}.inspection-progress{margin:4px 0;color:#d9c69c;font-size:.85rem}.inspection-progress:empty{display:none}
+@media(max-width:600px){.workshop-stone{width:min(100%,220px);height:auto}.tool-object{height:40px}.held-sprite{width:48px;height:48px}}
+.inspection-optic.light .inspection-filter{clip-path:none;mask-image:radial-gradient(ellipse 56px 38px at var(--look-x) var(--look-y),#000 44%,transparent 100%)}
+
+/* 可拖对象落在桌面坐标，检查面板只呈现教学反馈。 */
+.workbench-tools{position:absolute;inset:0;pointer-events:none;z-index:4}.bench-tool{position:absolute;pointer-events:auto;touch-action:none;background:transparent;border:1px solid transparent;padding:2px;border-radius:3px}.bench-tool[aria-pressed=true]:not(:disabled){border-color:#c8ab72;cursor:grab;box-shadow:0 0 15px #b68e4048}.bench-tool:disabled{opacity:.56}.bench-tool.held{opacity:.12;cursor:grabbing}.bench-magnifier{left:6%;bottom:10%}.bench-light{right:6%;bottom:42%}.bench-window{right:9%;bottom:6%;background:linear-gradient(135deg,#62452b,#302014)!important}.tool-follow{position:fixed;inset:0 auto auto 0;z-index:20;pointer-events:none}.tool-follow[hidden]{display:none}.tool-follow .tool-object{transform:translate(8px,10px);filter:drop-shadow(1px 7px 6px #131914a0)}.current-tool{color:#f2d492;margin:.3rem 0}.workshop-window{overflow:hidden}.cut-pigment{position:absolute;width:580%;height:790%;object-fit:contain;left:-310%;top:-310%;mix-blend-mode:soft-light}.cut-pigment.ready{opacity:.52}
+@media(max-width:600px){.bench-tool .tool-object{width:45px;height:37px}.bench-magnifier{left:0;bottom:7%}.bench-light{right:0;bottom:34%}.bench-window{right:0;bottom:1%}.workshop-stone{width:min(65vw,220px)}}
+
+/* 剧情引子和观察推近。只移动画面，文字保持稳定。 */
+.story-mode>header,.story-mode>footer{display:none}.story-mode main{max-width:none;padding:0}.story-intro{min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:repeating-linear-gradient(0deg,#83977810 0 1px,transparent 1px 4px),#14251f;padding:24px}.story-background{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:story-approach 10s ease-out both}.story-intro::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#13241deb,#12231cb3 58%,#16251b75)}.story-content{width:min(100%,680px);color:#f5e5c6}.story-lines p{font-size:clamp(1.2rem,3.2vw,2rem);margin:.55em 0;animation:story-line .65s var(--line-delay) ease-out both}.story-actions{display:flex;gap:8px;margin-top:26px}.story-skip{background:transparent;color:#ddc395}.field-route{overflow:hidden}.field-route .mountain-art{transition:transform 1.08s cubic-bezier(.2,.8,.2,1);transform-origin:50% 48%}.field-0 .mountain-art{transform-origin:74% 53%}.field-1 .mountain-art{transform-origin:50% 76%}.field-2 .mountain-art{transform-origin:30% 51%}.field-route.observing .mountain-art{transform:scale(1.16)}.field-observation{animation:story-line .34s ease-out both}
+@keyframes story-approach{from{transform:scale(1.06)}to{transform:scale(1.12)}}@keyframes story-line{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 新细节纹理与小范围辅助显影。 */
+.inspection-optic.magnifier .inspection-texture{filter:contrast(1.12) saturate(1.18);transform:translate(calc((50% - var(--look-x)) * .17),calc((50% - var(--look-y)) * .17)) scale(1.13);transform-origin:center}.inspection-optic.light .inspection-texture{filter:brightness(1.18) sepia(.08)}.trace-layer{position:absolute;inset:0;pointer-events:none}.trace-layer i{position:absolute;display:block;transform:translate(-50%,-50%)}.trace-speck{left:27%;top:48%;width:19px;height:12px;background:radial-gradient(circle at 15% 33%,#5e8647aa 9%,transparent 19%),radial-gradient(circle at 43% 70%,#7b9659 9%,transparent 18%),radial-gradient(circle at 75% 37%,#578354bb 11%,transparent 21%);filter:blur(.4px)}.trace-band{left:49%;top:50%;width:23%;height:7%;background:radial-gradient(ellipse,#58795375,transparent 71%);transform:translate(-50%,-50%) rotate(-24deg)!important}.trace-crack{left:67%;top:72%;width:9%;height:10%;background:#342c21ab;clip-path:polygon(56% 0,53% 35%,43% 50%,57% 70%,39% 100%,47% 70%,35% 50%,46% 35%);filter:blur(.35px)}.trace-cotton{left:54%;top:46%;width:17%;height:11%;background:radial-gradient(ellipse at 35% 66%,#fff7d3a8,transparent 42%),radial-gradient(ellipse at 59% 33%,#e8e4d0ad,transparent 44%);filter:blur(1.5px)}.magnifier .trace-cotton,.light .trace-speck,.light .trace-band{display:none}.inspection-texture.ready+.trace-layer .trace-speck,.inspection-texture.ready+.trace-layer .trace-band{opacity:.45}.window-inclusion{position:absolute;inset:0;pointer-events:none}.workshop-window.edge .window-inclusion{background:#372c24;clip-path:polygon(62% 0,50% 42%,54% 60%,31% 100%,23% 100%,45% 60%,42% 41%,55% 0)}.workshop-window.thick .window-inclusion{background:radial-gradient(ellipse at 40% 42%,#f3edd0b5,transparent 32%),radial-gradient(ellipse at 64% 69%,#fff9dfab,transparent 29%)}
+@media(prefers-reduced-motion:reduce){.story-background,.story-lines p,.field-observation{animation:none}.field-route .mountain-art{transition:none}.field-route.observing .mountain-art{transform:none}}
+
+/* 局部显影：统一镜片尺寸，手电外压暗，线索在镜片内可见。 */
+.workshop-stone{--lens:104px;--beam-x:78px;--beam-y:49px;--cotton:36px}
+.inspection-optic.magnifier .inspection-filter{clip-path:circle(calc(var(--lens) / 2) at var(--look-x) var(--look-y))}
+.inspection-optic.magnifier::after{width:var(--lens);height:var(--lens);border:1px solid #d5b380;box-shadow:inset 0 0 7px #513f2f6a,0 2px 8px #0a100c70}
+.inspection-optic.magnifier .inspection-texture{filter:contrast(1.2) saturate(1.35) brightness(1.04)}
+.inspection-optic .trace-speck,.inspection-texture.ready+.trace-layer .trace-speck{width:34px;height:32px;opacity:.8;background:radial-gradient(circle at 22% 35%,#427738 12%,transparent 28%),radial-gradient(circle at 61% 70%,#527e3e 11%,transparent 26%),radial-gradient(circle at 74% 29%,#386c39 10%,transparent 25%)}
+.inspection-optic .trace-band,.inspection-texture.ready+.trace-layer .trace-band{width:30%;height:11%;opacity:.65;background:radial-gradient(ellipse,#315e38 13%,#59834f 34%,transparent 72%)}
+.inspection-optic .trace-crack{background:#2b1e17;opacity:.85;width:10%;height:15%;filter:none}
+.inspection-optic .trace-cotton{width:var(--cotton);height:var(--cotton);background:radial-gradient(ellipse at 37% 63%,#fffaf0 9%,#fff4ddbc 36%,transparent 66%),radial-gradient(ellipse at 63% 32%,#fff9eddc 15%,transparent 67%)}
+.inspection-optic.light .inspection-filter{mask-image:radial-gradient(ellipse var(--beam-x) var(--beam-y) at var(--look-x) var(--look-y),#000 55%,transparent 100%)}
+.inspection-optic.light .inspection-texture{filter:brightness(1.22) sepia(.06)}
+.inspection-optic.light::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse var(--beam-x) var(--beam-y) at var(--look-x) var(--look-y),transparent 53%,#09171178 100%);mask-image:radial-gradient(ellipse,#000 50%,transparent 74%)}
+.inspection-optic.light::after{width:calc(var(--beam-x) * 2);height:calc(var(--beam-y) * 2);background:radial-gradient(ellipse,#ffe8b264,transparent 68%)}
+.inspection-optic.light .trace-crack{height:18%;transform:translate(-50%,-50%) rotate(22deg);background:#2a1e16;opacity:.94;z-index:2}
+.inspection-flash{position:absolute;z-index:3;left:var(--found-x);top:var(--found-y);width:40px;height:40px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff2b850,transparent 65%);border:1px solid #f9dc8d;border-radius:50%;opacity:0}
+.workshop-window.edge .window-inclusion{background:#281c14;clip-path:polygon(65% 0,53% 42%,58% 61%,29% 100%,17% 100%,47% 60%,44% 41%,55% 0)}
+.workshop-window.thick .window-inclusion{background:radial-gradient(ellipse at 40% 42%,#fffae7 10%,#f4edd0c2 24%,transparent 43%),radial-gradient(ellipse at 67% 69%,#fffbe5 12%,transparent 34%)}
+.window-wait{color:#e9ce9a;margin:0}
+@media(max-width:600px){.workshop-stone{--lens:78px;--beam-x:57px;--beam-y:39px;--cotton:34px}.tool-follow .tool-object{transform:translate(17px,24px);opacity:.7}.guide-work .inspection-card{position:relative;z-index:0}}
+
+/* 工具扫过之后，石头底图本身进入下一状态 */
+.guide-stone-photo{transition:filter .55s ease,opacity .45s ease}
+.guide-stone-photo.stage-traced{filter:saturate(1.12) contrast(1.06) brightness(1.02)}
+.guide-stone-photo.stage-lit{filter:brightness(1.14) saturate(1.2) contrast(1.03)}
+.guide-specimen.stage-lit::after{content:'';position:absolute;inset:16% 22%;border-radius:50%;background:radial-gradient(ellipse,#ffe9a83d,transparent 68%);mix-blend-mode:screen;pointer-events:none}
+
+/* 同一张细节图用局部软边蒙版逐点叠加。 */
+.stone-detail-reveal{position:absolute;inset:0;pointer-events:none}.reveal-texture{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.reveal-magnifier .reveal-texture{filter:contrast(1.18) saturate(1.29)}.reveal-light .reveal-texture{filter:brightness(1.23) sepia(.08)}.reveal-light{mix-blend-mode:lighten}.reveal-accent{position:absolute;left:var(--fx);top:var(--fy);transform:translate(-50%,-50%)}.accent-specks{width:34px;height:30px;background:radial-gradient(circle at 22% 32%,#3b7436ce 10%,transparent 26%),radial-gradient(circle at 56% 61%,#597d43d1 11%,transparent 24%),radial-gradient(circle at 76% 37%,#47753cdb 10%,transparent 24%)}.accent-band{width:27%;height:9%;transform:translate(-50%,-50%) rotate(-23deg);background:radial-gradient(ellipse,#527650bb 16%,transparent 70%)}.accent-crack,.accent-break{width:10%;height:16%;background:#2c1e17e0;clip-path:polygon(56% 0,53% 35%,43% 50%,57% 70%,39% 100%,47% 70%,35% 50%,46% 35%)}.accent-glow,.accent-break{width:23%;height:16%;background:radial-gradient(ellipse,#ffe4a57e,transparent 70%);clip-path:none}.accent-break{background:linear-gradient(119deg,#f8d58d00 12%,#edcf7b8c 46%,transparent 47% 54%,#e7bf6480 55%,transparent 87%);mask-image:radial-gradient(ellipse,#000,transparent 70%)}.accent-cotton{width:36px;height:36px;background:radial-gradient(ellipse at 36% 60%,#fff6d7e6,transparent 59%),radial-gradient(ellipse at 65% 37%,#fffae8d9,transparent 55%);filter:blur(1px)}
+.guide-specimen .workshop-window{width:20%;height:15%;border-radius:0;overflow:visible}.workshop-window:has(.window-texture.ready){background:none;border:0;box-shadow:none}.window-texture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mask-image:radial-gradient(ellipse,#000 55%,transparent 78%);filter:drop-shadow(0 2px 2px #26180e)}.workshop-window:has(.window-texture.ready) .window-inclusion{display:none}.workshop-window:has(.window-texture.ready)::before{content:'';position:absolute;inset:9%;z-index:1;pointer-events:none;box-shadow:inset 0 0 7px #3527197d;border-radius:35% 48% 53% 44%;mask-image:radial-gradient(ellipse,#000 50%,transparent 78%)}
+
+/* 师傅在操作区外说话，价签留在桌面。 */
+.master-dialogue {
+  display:grid;
+  grid-template-columns:80px minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  padding:6px 10px;
+  margin:0 0 8px;
+  border:1px solid #aa8c60;
+  background:repeating-linear-gradient(0deg,#a9ad7410 0 1px,transparent 1px 4px),#1a2a23;
+  color:#f2dfb4;
+  text-align:left;
+  white-space:normal;
+}
+.master-face {aspect-ratio:1;mask-image:radial-gradient(circle,#000 51%,transparent 71%)}
+.master-face img {display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.master-speech small {color:#dab879}
+.master-dialogue .master-speech p {margin:.15em 0 0;font-size:1rem;line-height:1.45}
+.story-content>.master-dialogue,.guide-approach .master-dialogue {max-width:480px}
+@media(max-width:600px){
+  .master-dialogue {grid-template-columns:56px minmax(0,1fr);gap:8px;padding:5px 7px}
+  .master-dialogue .master-speech p {font-size:.9rem}
+}
+
+/* 蜡笔只在标记阶段覆盖同一个方形石面。 */
+.guide-marking .guide-layout {
+  grid-template-columns:minmax(0,820px);
+  justify-content:center;
+}
+.guide-marking .guide-specimen {
+  width:min(56vw,500px,56dvh);
+  max-width:100%;
+  transform:none;
+}
+.guide-marking .guide-stone-photo {
+  mask-image:none;
+  clip-path:polygon(3% 49%,7% 36%,15% 28%,26% 22%,42% 17%,58% 14%,66% 15%,73% 18%,81% 26%,89% 39%,94% 52%,95% 64%,91% 72%,82% 78%,73% 82%,61% 85%,45% 87%,25% 86%,15% 82%,8% 75%,4% 67%,2% 56%);
+}
+.guide-marking .workbench-tools {display:none}
+.wax-layer,.wax-marks {position:absolute;inset:0;width:100%;height:100%}
+.wax-layer {z-index:5;cursor:crosshair;touch-action:manipulation}
+.wax-marks {pointer-events:none}
+.wax-crack-guide,.wax-crack-line {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wax-crack-guide {stroke:#3d291f;stroke-width:.7}
+.wax-crack-line {stroke:#bc3629;stroke-width:1.28;filter:drop-shadow(.25px .25px .25px #4e1d15)}
+.wax-dot {fill:#cf4733}
+.wax-band {fill:#3e8058a8;stroke:#e2bd74;stroke-width:.48;stroke-linejoin:round}
+.wax-color {fill:#a73d30;stroke:#f1ce87;stroke-width:.5}
+.wax-marks text {fill:#fff0ce;font-size:4.5px}
+button.wax-target {
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  width:30px;height:30px;min-width:0;min-height:0;padding:0;
+  border:1px solid #f6c588;border-radius:50%;color:#fff1d0;
+  background:#a14533c9;box-shadow:0 0 0 2px #411d15a0;
+  display:grid;place-items:center;font-size:.83rem;line-height:1;
+}
+button.wax-target:disabled {opacity:.68;pointer-events:none}
+button.wax-target[data-done] {visibility:hidden}
+button.wax-target:not([data-done]) {animation:wax-breathe 1.45s ease-in-out infinite}
+button.wax-target:not(:disabled) {z-index:1}
+button.wax-color-target {width:34px;height:34px;background:#356348;color:#fff0bd}
+.wax-progress,.mark-feedback {margin:.35rem 0}
+.mark-feedback {color:#f2d495}
+.mark-feedback:empty {display:none}
+.wax-crumbs {position:absolute;pointer-events:none}
+.wax-crumbs i {
+  position:absolute;width:4px;height:3px;background:#de5a3f;
+  animation:wax-scatter .43s ease-out both;
+}
+.wax-crumbs i:nth-child(1) {--dx:-16px;--dy:-10px}
+.wax-crumbs i:nth-child(2) {--dx:14px;--dy:-13px}
+.wax-crumbs i:nth-child(3) {--dx:-9px;--dy:13px}
+.wax-crumbs i:nth-child(4) {--dx:17px;--dy:7px}
+@keyframes wax-breathe {50%{box-shadow:0 0 0 6px #e0a36b55}}
+@keyframes wax-scatter {to{transform:translate(var(--dx),var(--dy)) rotate(80deg);opacity:0}}
+@media(max-width:600px){
+  .guide-marking .guide-specimen {width:min(100%,330px)}
+}
+@media(prefers-reduced-motion:reduce){
+  button.wax-target:not([data-done]),.wax-crumbs i {animation:none}
+}
+
+.field-route {display:grid;grid-template-rows:auto auto 1fr}
+.field-route .field-intro {
+  align-items:end;width:100%;min-height:0;margin:0 auto;
+  padding-top:clamp(12px,5vh,48px);padding-bottom:clamp(12px,5vh,48px);
+}
+.field-caption {display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.field-caption h1,.field-caption .master-dialogue,.field-caption .field-observation {margin:0}
+
+.wax-crack-drawing {stroke-dasharray:1;animation:wax-connect-crack 300ms ease-out both}
+@keyframes wax-connect-crack {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.wax-crack-drawing {animation:none;stroke-dasharray:none}}
+#screen .bench-tool.is-done {opacity:.68}
+.bench-tool.is-done small {position:absolute;inset:auto 0 0;text-align:center;color:#fff5d2;background:#142720;font-size:.68rem;white-space:nowrap}
+.guide-tools-reviewed {opacity:.52}
+.wax-crack-guide {stroke:#985a52;stroke-width:.75}
+.wax-crack-line {stroke-width:1.05}
+.master-face {mask-image:radial-gradient(ellipse at 50% 47%,#000 36%,#000b 57%,transparent 74%);position:relative;isolation:isolate}
+.master-face img {filter:brightness(.91) saturate(.85) sepia(.12)}
+.master-face::after {content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(119deg,#ebc5980d 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 26%,#fff0ce1c,transparent 75%)}
+.window-preview {margin:0 0 8px;padding:6px 10px 6px 1.6em;background:#20382d;border-left:2px solid #b59761;font-size:.86rem}
+
+
+#screen .market.guide-approach {
+  height:auto;min-height:max(220px,calc(100svh - 175px));display:grid;align-items:end;
+  padding:18px clamp(10px,4vw,40px) clamp(22px,5vh,52px);
+}
+#screen .guide-approach .approach-prompt {
+  position:relative;inset:auto;transform:none;display:grid;gap:12px;justify-items:center;
+  margin:0 auto;width:min(100%,480px);white-space:normal;
+}
+#screen .guide-approach .master-dialogue {width:100%}
+.master-face {
+  mask-image:radial-gradient(ellipse 51% 52% at 50% 45%,#000 39%,#000d 62%,#0005 81%,transparent 100%);
+}
+.master-face img {filter:brightness(.79) saturate(.67) sepia(.28);transform:scale(1.1);transform-origin:50% 44%}
+.master-face::after {background:repeating-linear-gradient(121deg,#e2bc871a 0 1px,transparent 1px 3px),radial-gradient(ellipse at 34% 30%,#f6cd8b24,transparent 69%)}
+@media(max-width:600px){#screen .market.guide-approach {min-height:max(210px,calc(100svh - 205px))}}
